@@ -62,7 +62,8 @@
   min-width: 0;
   overflow: hidden;
   background: var(--dsw-specific-sidebar-fill);
-  border-right: 0.5px solid var(--dsw-alias-border-l3);
+  /* No separator line: the sidebar/panel boundary reads only as the fill
+     step between the sidebar and the opaque centre. */
 }
 
 .centerCol {

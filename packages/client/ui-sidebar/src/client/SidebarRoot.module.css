@@ -9,7 +9,7 @@
 .root {
   --dsh-sidebar-inline-padding: 8px;
   --dsh-sidebar-row-padding: 12px;
-  --dsh-sidebar-label-gap: 6px;
+  --dsh-sidebar-label-gap: 12px;
   --dsh-sidebar-paint-inset: 3px;
   display: flex;
   flex-direction: column;
@@ -237,8 +237,7 @@
    single darwin rule carries the drag over its own box — below the top strip
    (40–100px: the strip's 52px foot with the row's -12px tuck). The brand rides
    that box (SidebarRoot renders the wordmark as a plain span there, so the
-   drag-row controls rule never subtracts it; only the local-build
-   fallbacks opt out through .copyVersion); the dedicated New
+   drag-row controls rule never subtracts it); the dedicated New
    Session button below keeps the pointer and keyboard paths. Safe as a drag
    source: it precedes the sidebar's overlay slots in document order, so their
    no-drag still wins. */
@@ -293,8 +292,8 @@
 .brandIdentity {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 24px;
+  gap: 8px;
+  height: 32px;
   min-width: 0;
 }
 
@@ -310,42 +309,17 @@
   align-items: center;
   gap: 6px;
   min-width: 0;
-  height: 24px;
+  height: 32px;
   font-size: 18px;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 32px;
   letter-spacing: 0.04em;
 }
 
 .fallbackBrandName {
-  font-size: 17px;
+  font-size: 18px;
   letter-spacing: 0px;
   white-space: nowrap;
-}
-
-.localBuildBrand {
-  flex: none;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 1px;
-  height: 24px;
-  white-space: nowrap;
-}
-
-/* Local-build fallbacks copy the version, also on macOS, where the
-   surrounding brand is a window-drag surface. */
-.copyVersion {
-  display: inline-flex;
-  cursor: pointer;
-  -webkit-app-region: no-drag;
-}
-
-.localBuildTitle {
-  font-size: 12px;
-  line-height: 13px;
-  letter-spacing: 0;
 }
 
 .iconButton {
@@ -411,22 +385,6 @@
    secondary icon-button ink. */
 .collapsed .iconButton {
   color: var(--dsw-alias-label-primary);
-}
-
-.buildVersion {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  height: 10px;
-  padding: 0 3px;
-  border-radius: 2px;
-  color: var(--dsw-alias-label-primary-inverted);
-  background: var(--dsw-alias-label-primary);
-  font-family: var(--ds-font-family-code);
-  font-size: 6px;
-  font-weight: 500;
-  line-height: 10px;
-  white-space: nowrap;
 }
 
 /* New session fills the row; the session-action HOC layer renders it, then the occupant's controls. */
@@ -668,7 +626,11 @@
 
 .panelEntryActive,
 .panelEntry:has(:focus-visible) {
-  background-color: var(--dsw-alias-interactive-bg-hover);
+  background-color: var(--dsw-alias-state-business-tertiary);
+}
+
+.panelEntryActive .panelRow {
+  color: var(--dsw-alias-state-business-primary);
 }
 
 .panelUnpin {
@@ -740,8 +702,8 @@
   flex: none;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin-bottom: 8px;
+  gap: 4px;
+  margin-bottom: 12px;
 }
 
 /* Panel entries use a 3px paint inset, the New Session bar's 12px radius,
@@ -751,8 +713,8 @@
   align-items: center;
   gap: var(--dsh-sidebar-label-gap);
   margin: 0;
-  min-height: 32px;
-  padding: 5px calc(var(--dsh-sidebar-row-padding) - var(--dsh-sidebar-paint-inset));
+  min-height: 36px;
+  padding: 8px calc(var(--dsh-sidebar-row-padding) - var(--dsh-sidebar-paint-inset));
   box-sizing: border-box;
   border: none;
   border-inline: var(--dsh-sidebar-paint-inset) solid transparent;
@@ -761,7 +723,9 @@
   background-clip: padding-box;
   color: var(--dsw-alias-label-primary);
   font: inherit;
-  line-height: 22px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
   text-align: left;
   cursor: pointer;
 }

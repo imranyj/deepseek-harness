@@ -22,7 +22,12 @@
 }
 
 .sessionRow.selected {
-  background-color: var(--dsw-alias-interactive-bg-hover);
+  background-color: var(--dsw-alias-state-business-tertiary);
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.sessionRow.selected .slot {
+  color: inherit;
 }
 
 .dragPreview {
@@ -54,7 +59,8 @@
 }
 
 .searchResultRow.selected {
-  background-color: var(--dsw-alias-interactive-bg-hover);
+  background-color: var(--dsw-alias-state-business-tertiary);
+  color: var(--dsw-alias-state-business-primary);
 }
 
 .searchResultHeading {
@@ -110,7 +116,7 @@
 
 /* Compact one-line Workspace row after removing the session-count subtitle. */
 .projectRow {
-  height: 32px;
+  height: 36px;
   align-items: center;
   box-sizing: border-box;
 }
@@ -121,7 +127,7 @@
 
 /* Session titles share the workspace icon slot and compact label gap. */
 .sessionRow {
-  height: 32px;
+  height: 36px;
   gap: 0;
 }
 
@@ -184,6 +190,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 14px;
+  font-weight: 500;
   line-height: 20px;
 }
 

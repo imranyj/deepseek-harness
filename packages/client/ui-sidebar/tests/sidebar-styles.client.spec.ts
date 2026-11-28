@@ -50,15 +50,15 @@ const ROW_CONTENT_SELECTOR = ROW_CONTENT.replace(SLOT_ANCHOR, "[data-slot='sideb
 
 describe('SidebarRoot.module.css', () => {
   it('uses a compact expanded navigation gap without shrinking the collapsed rail spacing', () => {
-    expect(declarations('.panelList')?.get('gap')).toBe('2px')
+    expect(declarations('.panelList')?.get('gap')).toBe('4px')
     expect(declarations('.collapsed .panelList')?.get('gap')).toBe('12px')
   })
 
-  it('fits expanded navigation into 32px rows while retaining 36px rail controls', () => {
+  it('fits expanded navigation into 36px rows while retaining 36px rail controls', () => {
     const row = declarations('.panelRow')
-    expect(row?.get('min-height')).toBe('32px')
-    expect(row?.get('padding')).toBe('5px calc(var(--dsh-sidebar-row-padding) - var(--dsh-sidebar-paint-inset))')
-    expect(row?.get('line-height')).toBe('22px')
+    expect(row?.get('min-height')).toBe('36px')
+    expect(row?.get('padding')).toBe('8px calc(var(--dsh-sidebar-row-padding) - var(--dsh-sidebar-paint-inset))')
+    expect(row?.get('line-height')).toBe('20px')
     expect(row?.get('box-sizing')).toBe('border-box')
     expect(row?.get('border')).toBe('none')
     expect(declarations('.collapsed .panelRow')?.get('width')).toBe('36px')
@@ -71,7 +71,7 @@ describe('SidebarRoot.module.css', () => {
     const scrollport = declarations('.scrollArea')
     expect(root?.get('--dsh-sidebar-inline-padding')).toBe('8px')
     expect(root?.get('--dsh-sidebar-row-padding')).toBe('12px')
-    expect(root?.get('--dsh-sidebar-label-gap')).toBe('6px')
+    expect(root?.get('--dsh-sidebar-label-gap')).toBe('12px')
     expect(root?.get('--dsh-sidebar-paint-inset')).toBe('3px')
     expect(root?.get('padding')).toBe('6px var(--dsh-sidebar-inline-padding)')
     expect(declarations('.scrollRegion')?.get('min-height')).toBe('0')
@@ -186,12 +186,12 @@ describe('SidebarRoot.module.css', () => {
   })
 
   it('keeps full-size brand artwork with a compact mark-to-name gap', () => {
-    expect(declarations('.brandIdentity')?.get('gap')).toBe('5px')
-    expect(declarations('.brandIdentity')?.get('height')).toBe('24px')
-    expect(declarations('.brandName')?.get('height')).toBe('24px')
-    expect(declarations('.brandName')?.get('line-height')).toBe('24px')
+    expect(declarations('.brandIdentity')?.get('gap')).toBe('8px')
+    expect(declarations('.brandIdentity')?.get('height')).toBe('32px')
+    expect(declarations('.brandName')?.get('height')).toBe('32px')
+    expect(declarations('.brandName')?.get('line-height')).toBe('32px')
     expect(declarations('.brandName')?.get('font-size')).toBe('18px')
-    expect(declarations('.fallbackBrandName')?.get('font-size')).toBe('17px')
+    expect(declarations('.fallbackBrandName')?.get('font-size')).toBe('18px')
     expect(declarations('.fallbackBrandName')?.get('white-space')).toBe('nowrap')
   })
 
