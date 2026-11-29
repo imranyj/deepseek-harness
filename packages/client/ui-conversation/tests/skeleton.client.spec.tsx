@@ -436,7 +436,7 @@ describe('Hero chrome', () => {
     const renderSlot = vi.fn<(key: string, owner: object, opts?: { fallback?: ReactNode }) => ReactNode>(() => null)
     const view = render(<HeroShell t={makeTranslate(en, commonEn)} renderSlot={renderSlot as never} />)
     expect(view.getByText('Toward Singularity')).toBeTruthy()
-    expect(view.getByText('AI Ops · Agentic Intelligence')).toBeTruthy()
+    expect(view.getByText('Singularity · Agentic Intelligence')).toBeTruthy()
     expect(view.getByText('Beyond assistance. Toward autonomy.')).toBeTruthy()
     expect(view.queryByText('Preview')).toBeNull()
     expect(renderSlot).toHaveBeenCalledOnce()
@@ -453,7 +453,7 @@ describe('Hero chrome', () => {
     const view = render(<HeroShell t={makeTranslate(en, commonEn)} renderSlot={(() => null) as never} headline="Review demo #42" />)
     expect(view.getByText('Review demo #42')).toBeTruthy()
     expect(view.queryByText('Toward Singularity')).toBeNull()
-    expect(view.queryByText('AI Ops · Agentic Intelligence')).toBeNull()
+    expect(view.queryByText('Singularity · Agentic Intelligence')).toBeNull()
     expect(view.queryByText('Beyond assistance. Toward autonomy.')).toBeNull()
   })
 })
@@ -615,7 +615,7 @@ describe('ConversationRoot resident composer', () => {
     expect(b.headerFactory).not.toHaveBeenCalled()
     expect(b.slotCalls).not.toContain('conversation.session.header.actions')
     expect(b.view.getByText('迈向奇点')).toBeTruthy()
-    expect(b.view.getByText('AI Ops · 智能体智能')).toBeTruthy()
+    expect(b.view.getByText('Singularity · 智能体智能')).toBeTruthy()
     expect(b.view.queryByTestId('view-chat')).toBeNull()
     // The same machine-backed textarea is live in the hero, and the
     // persistence mirror stays bound (ConversationSession mounts chrome-hidden
