@@ -77,13 +77,13 @@
   padding: 6px calc(8px - 2px - var(--dsh-scrollbar-width)) 6px 8px;
   border: 0;
   border-right: 2px solid transparent;
-  /* The standard menu tier: a compact summary surface. Docked, it is a flat
-     card: the layer fill and a hairline set it apart from the Conversation
-     body; the overlay variant adds the prominent elevation. */
+  /* The standard menu tier: a compact summary surface. Docked, the panel
+     paints nothing of its own; each section that shows is a flat card (see
+     `.section`), so a panel with no content leaves nothing on screen. The
+     overlay variant paints one card with the prominent elevation. */
   border-radius: var(--dsw-radius-lg);
   color: var(--dsw-alias-label-primary);
-  background: var(--dsw-alias-bg-layer-1);
-  box-shadow: inset 0 0 0 1px var(--dsw-alias-border-l2);
+  background: transparent;
   pointer-events: auto;
 }
 
@@ -146,6 +146,10 @@
 .section {
   position: relative;
   padding: 4px 0 6px;
+  /* Docked, a section is its own flat card: the layer fill and a hairline. */
+  border-radius: var(--dsw-radius-lg);
+  background: var(--dsw-alias-bg-layer-1);
+  box-shadow: inset 0 0 0 1px var(--dsw-alias-border-l2);
   /* What its title row offers: nothing, unless the reader can move the section (see the rule before `.head`). */
   --section-head-cursor: auto;
   --section-grip-opacity: 0;
@@ -193,8 +197,14 @@
 
 .section:not(:has(> .body > [data-slot]:empty), :has(> .body > [data-slot] > [data-slot]:only-child:empty))
   ~ .section:not(:has(> .body > [data-slot]:empty), :has(> .body > [data-slot] > [data-slot]:only-child:empty)) {
-  margin-top: 2px;
+  margin-top: 6px;
   padding-top: 8px;
+}
+
+/* The overlay panel is one card, so its sections paint no card of their own. */
+.panel[data-session-panel='overlay'] .section {
+  background: transparent;
+  box-shadow: none;
 }
 
 /* The box a title row's drag handle is placed in; the row of a section the reader can move shows the grab cursor. */
