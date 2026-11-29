@@ -53,6 +53,8 @@ import { createGuidePins } from './tabs/guide/guide-pins.ts'
 import { guideTabInfoFactory, tabInfoFactory } from './tab-info.ts'
 import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
 import { defaultSeed } from './contract/seed.ts'
+import type { ThemeToggleInjected } from './shell/ThemeToggle.tsx'
+import { ThemeToggle } from './shell/ThemeToggle.tsx'
 
 export type { SidebarRightTarget } from './focus.ts'
 export type { RightbarSeatProps, SidebarRightInjected, SidebarRightPresentation } from './shell/SidebarRight.tsx'
@@ -90,7 +92,7 @@ const NS = 'sidebarRight'
  * Required browser services: the slot registry, the frame's panel actions, copy, the resource model, and the
  * `uiResponsive` owner of the expand button's `useMobile` prop.
  */
-export const inject = ['contextMenus', 'slots', 'layout', 'locale', 'resources', 'sessions', 'uiSession', 'shortcuts', 'uiResponsive']
+export const inject = ['contextMenus', 'slots', 'layout', 'locale', 'resources', 'sessions', 'uiSession', 'shortcuts', 'uiResponsive', 'theme']
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
@@ -290,10 +292,27 @@ export function apply(ctx: ClientContext): void {
     // nothing else in the row.
     const disposeExpand = ctx.slots.inject('conversation.session.header.corner', () => ctx.slots.register({
       name: 'conversation.session.header.corner',
+      id: 'sidebar-right-expand',
       locale: NS,
       store,
       inject: () => ({ hooks: { shortcuts: ctx.shortcuts.catalog } }),
     }, ExpandButton))
+    // Ahead of the expand button (order 0) in the same corner seat.
+    const disposeToggle = ctx.slots.inject('conversation.session.header.corner', () => ctx.slots.register({
+      name: 'conversation.session.header.corner',
+      id: 'theme-toggle',
+      order: -10,
+      locale: NS,
+      inject: (): ThemeToggleInjected => ({
+        hooks: {
+          theme: {
+            getSnapshot: () => ctx.theme.getTheme(),
+            subscribe: listener => ctx.on('theme/change', listener),
+          },
+        },
+        setTheme: (id) => { ctx.theme.setTheme(id) },
+      }),
+    }, ThemeToggle))
     // Stage two for the guide: it declares the chain child it hosts and reads
     // the registry's entry boxes, which an ordinary type has no reason to do.
     const guidePins = createGuidePins()
@@ -332,6 +351,7 @@ export function apply(ctx: ClientContext): void {
       disposeGuideTitle()
       disposeGuide()
       disposeExpand()
+      disposeToggle()
       disposeSeat()
       for (const dispose of disposeTypes.reverse()) dispose()
       for (const release of adoptions.values()) release()

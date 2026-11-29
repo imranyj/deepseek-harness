@@ -83,6 +83,7 @@ async function mountSeat(viewportWidth = 1440, canShow = true, entryCount = 0, o
   const pin = vi.fn<(address: string, signal: AbortSignal) => void>()
   runtime.ctx.provide('layout', frame as never)
   runtime.ctx.provide('resources', { pin } as never)
+  runtime.ctx.provide('theme', { getTheme: () => ({ active: { colorScheme: 'light' } }), setTheme: vi.fn() } as never)
   const locale = new LocaleRuntime(runtime.ctx)
   runtime.ctx.provide('locale', locale)
   const catalog = createSnapshotStore<readonly ShortcutCatalogEntry[]>([])
@@ -93,7 +94,7 @@ async function mountSeat(viewportWidth = 1440, canShow = true, entryCount = 0, o
     'sidebar-right.test.opener': { kind: 'single', scope: 'session' },
     'rightbar': { kind: 'single', scope: 'root' },
     'shell.overlay': { kind: 'list', scope: 'root' },
-    'conversation.session.header.corner': { kind: 'single', scope: 'session' },
+    'conversation.session.header.corner': { kind: 'list', scope: 'session' },
   })
   await runtime.sessions.add({ id: SESSION })
   let reference = runtime.sessions.retainFor(runtime.ctx, SESSION, { source: 'mainView', facets: { conversation: true } })
