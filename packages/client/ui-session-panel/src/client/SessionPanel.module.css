@@ -77,11 +77,12 @@
   padding: 6px calc(8px - 2px - var(--dsh-scrollbar-width)) 6px 8px;
   border: 0;
   border-right: 2px solid transparent;
-  /* The standard menu tier: a compact summary surface, not an enclosing panel. */
+  /* The standard menu tier: a compact summary surface, not an enclosing panel.
+     Docked, it paints nothing of its own — the transparent canvas blends it
+     into the Conversation body; the overlay variant restores the card. */
   border-radius: var(--dsw-radius-lg);
   color: var(--dsw-alias-label-primary);
-  background: var(--dsw-alias-bg-layer-1);
-  box-shadow: var(--dsw-elevation-panel);
+  background: transparent;
   pointer-events: auto;
 }
 
@@ -108,9 +109,11 @@
 }
 
 /* Over the transcript the panel is narrower than docked, so it covers less of
-   the transcript, and takes the prominent elevation. */
+   the transcript, and takes the card surface with the prominent elevation. */
 .panel[data-session-panel='overlay'] {
   width: min(280px, calc(100% - 2 * var(--panel-edge)));
+  border-radius: var(--dsw-radius-lg);
+  background: var(--dsw-alias-bg-layer-1);
   box-shadow: var(--dsw-elevation-prominent);
 }
 
@@ -191,7 +194,6 @@
   ~ .section:not(:has(> .body > [data-slot]:empty), :has(> .body > [data-slot] > [data-slot]:only-child:empty)) {
   margin-top: 2px;
   padding-top: 8px;
-  border-top: 0.5px solid var(--dsw-alias-border-l2);
 }
 
 /* The box a title row's drag handle is placed in; the row of a section the reader can move shows the grab cursor. */

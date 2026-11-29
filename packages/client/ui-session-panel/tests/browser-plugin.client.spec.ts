@@ -13,7 +13,8 @@ import { stubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
 import { apply as applyLocale, inject as localeInject } from '@deepseek-ai/dsh-client-locale/client'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import { apply, inject } from '../src/client/index.ts'
-import type { ProjectRowInjected, SessionPanelInjected, SessionPanelToggleInjected } from '../src/client/slots.ts'
+import { EnvironmentSection } from '../src/client/EnvironmentSection.tsx'
+import type { SessionPanelInjected, SessionPanelToggleInjected } from '../src/client/slots.ts'
 import { apply as applyNode } from '../src/index.ts'
 
 const SID = 'session-1' as SessionId
@@ -57,16 +58,17 @@ describe('ui-session-panel browser half', () => {
     expect(inject).toEqual(['slots', 'locale', 'remote'])
   })
 
-  it('registers the fold control and row details Factories, the toggle first among the header utilities, the panel in the Chat aside, the Environment section, and the project row', async () => {
+  it('registers the fold control and row details Factories, the toggle first among the header utilities, and the panel in the Chat aside', async () => {
     const { ctx } = await bench()
     expect(ctx.slots.snapshot('factory:conversation.session.panel.fold')).toHaveLength(1)
     expect(ctx.slots.snapshot('factory:conversation.session.panel.details')).toHaveLength(1)
     const toggle = ctx.slots.entries('conversation.session.header.utilities').find(entry => entry.options.id === 'session-panel')
     expect(toggle?.options.order).toBe(-10)
     expect(ctx.slots.entries('conversation.chat.aside')).toHaveLength(1)
-    const section = ctx.slots.entries('conversation.session.panel.section').find(entry => entry.options.id === 'environment')
-    expect(section?.options.order).toBe(0)
-    expect(ctx.slots.entries('conversation.session.panel.environment.row').map(entry => entry.options.id)).toEqual(['project'])
+    // No built-in Environment section or project row: the panel draws only
+    // sections other plugins register.
+    expect(ctx.slots.entries('conversation.session.panel.section')).toHaveLength(0)
+    expect(ctx.slots.entries('conversation.session.panel.environment.row')).toHaveLength(0)
   })
 
   it('hands the toggle the room to dock the panel tracks, and both the shared visibility', async () => {
@@ -96,27 +98,32 @@ describe('ui-session-panel browser half', () => {
     const panel = faceOf(ctx, 'conversation.chat.aside', undefined) as SessionPanelInjected
     const roster = panel.hooks.sections
     const first = roster.getSnapshot()
-    expect(first).toEqual([{ id: 'environment', label: '环境' }])
+    expect(first).toEqual([])
     expect(roster.getSnapshot()).toBe(first)
     const listener = vi.fn()
     const off = roster.subscribe(listener)
+    // The locale switch re-derives labels, so the projection re-emits even empty.
     ctx.locale.setLocale('en')
-    expect(listener).toHaveBeenCalled()
-    expect(roster.getSnapshot()).toEqual([{ id: 'environment', label: 'Environment' }])
+    expect(listener).toHaveBeenCalledTimes(1)
 
-    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
-    const dispose = ctx.slots.register({ name: 'conversation.session.panel.section', id: 'untitled', order: 5 }, () => null)
-    expect(roster.getSnapshot()).toEqual([{ id: 'environment', label: 'Environment' }])
-    roster.getSnapshot()
-    expect(error).toHaveBeenCalledTimes(1)
+    // A section without row children does not join the roster: give this one
+    // the environment row list and the built-in section component so it registers.
+    const dispose = ctx.slots.register({
+      name: 'conversation.session.panel.section', id: 'untitled', order: 5,
+      label: () => 'Untitled section',
+      children: { 'conversation.session.panel.environment.row': { kind: 'list', scope: 'session' } },
+    }, EnvironmentSection)
+    expect(roster.getSnapshot()).toEqual([{ id: 'untitled', label: 'Untitled section' }])
+    // The same array until something changes the roster.
+    expect(roster.getSnapshot()).toBe(roster.getSnapshot())
     ctx.locale.setLocale('zh')
     roster.getSnapshot()
-    expect(error).toHaveBeenCalledTimes(1)
     dispose()
     off()
+    expect(roster.getSnapshot()).toEqual([])
   })
 
-  it('moves a section from the panel and keeps the order for the roster, with Environment first', async () => {
+  it('moves a section from the panel and keeps the order for the roster', async () => {
     const { ctx } = await bench()
     const panel = faceOf(ctx, 'conversation.chat.aside', undefined) as SessionPanelInjected
     const ids = (): string[] => panel.hooks.sections.getSnapshot().map(section => section.id)
@@ -124,23 +131,13 @@ describe('ui-session-panel browser half', () => {
       ctx.slots.register({ name: 'conversation.session.panel.section', id: 'subagents', order: 200, label: 'Subagents' }, () => null),
       ctx.slots.register({ name: 'conversation.session.panel.section', id: 'jobs', order: 300, label: 'Jobs' }, () => null),
     ]
-    expect(ids()).toEqual(['environment', 'subagents', 'jobs'])
+    expect(ids()).toEqual(['subagents', 'jobs'])
     panel.moveSection('jobs', 'subagents', 'before')
-    expect(ids()).toEqual(['environment', 'jobs', 'subagents'])
+    expect(ids()).toEqual(['jobs', 'subagents'])
+    // Moving an id no section has is a no-op.
     panel.moveSection('environment', 'subagents', 'after')
-    expect(ids()).toEqual(['environment', 'jobs', 'subagents'])
+    expect(ids()).toEqual(['jobs', 'subagents'])
     for (const dispose of disposers) dispose()
-  })
-
-  it('gives the project row the Host facts and follows connection resets', async () => {
-    const { ctx, host } = await bench()
-    const row = faceOf(ctx, 'conversation.session.panel.environment.row', 'project') as ProjectRowInjected
-    expect(row.hooks.host.getSnapshot()).toBe(host)
-    const listener = vi.fn()
-    const off = row.hooks.host.subscribe(listener)
-    ctx.emit('connection/reset' as never)
-    expect(listener).toHaveBeenCalledTimes(1)
-    off()
   })
 
   it('removes every contribution with the fiber (HMR safety)', async () => {
