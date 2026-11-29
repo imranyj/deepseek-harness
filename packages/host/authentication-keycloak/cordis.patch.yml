@@ -1,0 +1,27 @@
+# Keycloak single sign-on for the Web GUI: one inserted Host row.
+#
+# The row registers an additional ConnectionAuthentication provider beside the
+# default launch-token provider, which keeps working as the recovery path.
+# To change issuer, client, roles, redirect URI, or session lifetime, override
+# this row by id in the profile's cordis.patch.yml; an override replaces the
+# complete config, so restate every field.
+- insert:
+    - id: keycloak-auth
+      name: '@local/dsh-host-authentication-keycloak'
+      config:
+        # Realm issuer URL (Keycloak legacy layout keeps the leading /auth).
+        issuer: https://keycloak.apps.tstocpclstr.dubaicustoms.ae/auth/realms/master
+        # OIDC client ID this deployment presents to the realm.
+        clientId: bims-spa
+        # Credential reference holding the confidential client secret; the
+        # environment variable of the same name is the fallback.
+        clientSecretEnv: DSH_KEYCLOAK_CLIENT_SECRET
+        # Exact redirect URI registered on the Keycloak client. Leave empty to
+        # derive one per request from the Host header and listener protocol.
+        redirectUri: https://code.dubaicustoms.ae/auth/keycloak/callback
+        # Roles (realm roles or the client's own roles) at least one of which a
+        # sign-in must carry. singularity is the realm role that gates access.
+        requiredRoles:
+          - singularity
+        # Absolute session-cookie lifetime in hours.
+        sessionMaxAgeHours: 12
