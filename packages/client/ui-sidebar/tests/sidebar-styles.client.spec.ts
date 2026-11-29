@@ -1,8 +1,6 @@
 /** Sidebar shell style contracts shared with its slot-owned controls. */
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { JSDOM } from 'jsdom'
-import { transform } from 'lightningcss'
 import { describe, expect, it } from 'vitest'
 
 const css = readFileSync(fileURLToPath(new URL('../src/client/SidebarRoot.module.css', import.meta.url)), 'utf8')
@@ -115,28 +113,18 @@ describe('SidebarRoot.module.css', () => {
   })
 
   it('keeps the reviewed expanded spacing separate from rail and caption controls', () => {
-    expect(declarations('.logoRow')?.get('padding')).toBe('8px 0 8px 8px')
+    expect(declarations('.logoRow')?.get('padding')).toBe('8px 0 8px 12px')
     expect(declarations('.logoRow')?.get('margin-bottom')).toBe('0')
-    expect(declarations('.newSessionRow')?.get('margin')).toBe('0 calc(var(--dsh-sidebar-paint-inset) + 1px) 6px')
-    expect(declarations('.newSession')?.get('margin')).toBe('0')
-    expect(declarations('.newSessionContent')?.get('justify-content')).toBe('center')
+    expect(css).not.toContain('newSession')
     expect(declarations(":global(html[data-platform='darwin']:not([data-fullscreen])) .root:not(.collapsed) > .topStrip > .toggle")?.get('transform')).toBe('translateX(4px)')
     expect(css).not.toContain(':not(.fading)')
-    expect(declarations(':global([data-windows-titlebar]) .root:not(.collapsed) .newSessionRow')?.get('margin-top')).toBe('6px')
-    expect(declarations(':global([data-windows-titlebar]) .root:not(.collapsed) .newSessionRow')?.has('margin-left')).toBe(false)
     expect(declarations('.topStrip')?.get('height')).toBe('52px')
     expect(declarations('.root.collapsed')?.get('padding')).toBe('18px 10px 6px')
   })
 
-  it('fades macOS control colors and the scroll fade between windowed and fullscreen materials', () => {
+  it('fades the macOS scroll fade between windowed and fullscreen materials', () => {
     const darwin = ":global([data-platform='darwin'])"
     const windowed = ":global([data-platform='darwin']:not([data-fullscreen]))"
-    const root = ":where(.root:not([role='dialog']))"
-    expect(declarations(`${windowed} ${root} .newSession`)?.get('background')).toBe('var(--dsw-specific-sidebar-glass-fill)')
-    expect(declarations(`${windowed} ${root}.collapsed .newSession`)?.get('background')).toBe('var(--dsw-specific-sidebar-glass-collapsed-fill)')
-    expect(declarations(`${darwin} ${root} .newSession`)?.get('transition')).toBe(
-      'background-color var(--ds-transition-duration) var(--ds-ease-in-out)',
-    )
     expect(declarations(`${darwin} .scrollFade`)?.get('transition')).toBe(
       'opacity var(--ds-transition-duration) var(--ds-ease-in-out)',
     )
@@ -144,7 +132,6 @@ describe('SidebarRoot.module.css', () => {
     expect(declarations(`${windowed} .scrollFade`)?.get('opacity')).toBe('0')
     expect(declarations(`${windowed} .scrollFade`)?.has('display')).toBe(false)
     expect(declarations('.collapsed .scrollFade')?.get('display')).toBe('none')
-    expect(reducedMotion()).toContain(`${darwin} ${root} .newSession`)
     expect(reducedMotion()).toContain(`${darwin} .scrollFade`)
     expect(reducedMotion()).toContain('transition: none;')
   })
@@ -163,39 +150,8 @@ describe('SidebarRoot.module.css', () => {
     expect(css).toMatch(/@keyframes rail-fade-in\s*\{\s*from\s*\{\s*opacity: 0;\s*}\s*}/)
   })
 
-  it('animates the session action outputs through HOC outlets but not their contents, except where motion is disabled', () => {
-    const sheet = transform({ filename: 'SidebarRoot.module.css', code: Buffer.from(css), cssModules: { pattern: '[local]' } }).code.toString()
-    const slot = 'sidebar.session.action'
-    const row = (content: string) => `<div class="newSessionRow"><div data-slot="${slot}" style="display:contents">${content}</div></div>`
-    const outlet = (content: string) => `<div data-slot-children="${slot}" style="display:contents">${content}</div>`
-    const owner = `<button class="newSession"><span class="newSessionLabelMask"><span class="newSessionContent"><svg></svg></span></span>
-      <span class="newSessionShortcut"></span></button>`
-    const trigger = '<button class="import"><svg></svg></button><span class="tooltip" role="tooltip">Import</span>'
-    const link = '<a class="link" href="/"><span>Action</span></a>'
-    const nested = outlet(outlet(owner) + trigger) + link
-    const wrapped = `<div class="customControl">${outlet(nested)}<label><input type="checkbox">Filter</label></div>`
-    const { document, getComputedStyle } = new JSDOM(`<style>${sheet}</style><div class="railIn" style="--ds-ease-in-out:ease-in-out">
-      ${row(owner)}${row(outlet(owner))}${row(outlet(owner) + trigger)}${row(nested)}${row(wrapped)}</div>`).window
-    const animated = () => [...document.querySelectorAll('.newSessionRow')].map(el => [el, ...el.querySelectorAll('*')]
-      .filter(child => getComputedStyle(child).animation.includes('rail-in')).map(child => child.getAttribute('class')))
-
-    expect(animated()).toEqual([
-      ['newSession'], ['newSession'], ['newSession', 'import', 'tooltip'], ['newSession', 'import', 'tooltip', 'link'], ['customControl'],
-    ])
-    document.documentElement.setAttribute('data-windows-titlebar', '')
-    const [plain, ...layered] = animated()
-    expect(layered).toEqual([plain, [...plain!, 'import', 'tooltip'], [...plain!, 'import', 'tooltip', 'link'], ['customControl']])
-    document.documentElement.removeAttribute('data-windows-titlebar')
-    // jsdom has no reduced-motion preference; enable that media block in the same stylesheet cascade.
-    document.querySelector('style')!.textContent = sheet.replace('@media (prefers-reduced-motion: reduce)', '@media all')
-    expect(animated()).toEqual([[], [], [], [], []])
-  })
-
   it('gives shell rail controls the same base anchor for their shared translation', () => {
     expect(declarations('.collapsed .logoRow')?.get('justify-content')).toBe('flex-start')
-    expect(declarations('.collapsed .newSessionRow')?.get('align-items')).toBe('flex-start')
-    // The button sits in the session-action slot's children outlet, so the rule names `:scope` to reach `.collapsed`.
-    expect(declarations('.collapsed :where(:scope, *) .newSession')?.get('width')).toBe('36px')
   })
 
   it('keeps full-size brand artwork with a compact mark-to-name gap', () => {
@@ -203,8 +159,8 @@ describe('SidebarRoot.module.css', () => {
     expect(declarations('.brandIdentity')?.get('height')).toBe('32px')
     expect(declarations('.brandName')?.get('height')).toBe('32px')
     expect(declarations('.brandName')?.get('line-height')).toBe('32px')
-    expect(declarations('.brandName')?.get('font-size')).toBe('18px')
-    expect(declarations('.fallbackBrandName')?.get('font-size')).toBe('18px')
+    expect(declarations('.brandName')?.get('font-size')).toBe('20px')
+    expect(declarations('.fallbackBrandName')?.get('font-size')).toBe('20px')
     expect(declarations('.fallbackBrandName')?.get('white-space')).toBe('nowrap')
   })
 
