@@ -76,13 +76,18 @@ const GREETING_GLOBAL_NAME = '__DSH_KEYCLOAK_USER__'
  * itself ignores pointer events so the chip never blocks GUI clicks outside
  * its own bounds. Anchored above the sidebar's bottom-left account ("More")
  * button: `bottom` keeps it tracking that button at any viewport height.
+ * The palette follows the GUI theme signal `body[data-ds-dark-theme]`, which
+ * its presenter toggles on every theme change, so both schemes are correct
+ * and recolor live without any script here.
  */
 const GREETING_STYLE = `
 #dsh-keycloak-greeting{position:fixed;left:12px;bottom:48px;z-index:2147483000;font:12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none}
-#dsh-keycloak-greeting .dsh-kc-chip{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border-radius:999px;background:rgba(17,24,39,.82);border:1px solid rgba(255,255,255,.09);box-shadow:0 2px 10px rgba(0,0,0,.28);backdrop-filter:blur(6px);color:#e5e7eb}
+#dsh-keycloak-greeting .dsh-kc-chip{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid rgba(15,23,42,.10);box-shadow:0 2px 10px rgba(15,23,42,.14);backdrop-filter:blur(6px);color:#1f2937}
+body[data-ds-dark-theme] #dsh-keycloak-greeting .dsh-kc-chip{background:rgba(17,24,39,.82);border-color:rgba(255,255,255,.09);box-shadow:0 2px 10px rgba(0,0,0,.28);color:#e5e7eb}
 #dsh-keycloak-greeting .dsh-kc-avatar{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;background:linear-gradient(135deg,#6DB9FB,#3650DE)}
 #dsh-keycloak-greeting .dsh-kc-label{white-space:nowrap}
-#dsh-keycloak-greeting .dsh-kc-signout{color:#8ab4f8;text-decoration:none;margin-left:2px;white-space:nowrap}
+#dsh-keycloak-greeting .dsh-kc-signout{color:#1d4ed8;text-decoration:none;margin-left:2px;white-space:nowrap}
+body[data-ds-dark-theme] #dsh-keycloak-greeting .dsh-kc-signout{color:#8ab4f8}
 #dsh-keycloak-greeting .dsh-kc-signout:hover{text-decoration:underline}
 `.trim()
 
