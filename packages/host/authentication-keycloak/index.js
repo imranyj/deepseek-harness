@@ -74,10 +74,11 @@ const GREETING_GLOBAL_NAME = '__DSH_KEYCLOAK_USER__'
 /**
  * Greeting chip stylesheet, rendered as a head `style` row. The container
  * itself ignores pointer events so the chip never blocks GUI clicks outside
- * its own bounds.
+ * its own bounds. Anchored above the sidebar's bottom-left account ("More")
+ * button: `bottom` keeps it tracking that button at any viewport height.
  */
 const GREETING_STYLE = `
-#dsh-keycloak-greeting{position:fixed;top:10px;right:12px;z-index:2147483000;font:12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none}
+#dsh-keycloak-greeting{position:fixed;left:12px;bottom:48px;z-index:2147483000;font:12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none}
 #dsh-keycloak-greeting .dsh-kc-chip{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border-radius:999px;background:rgba(17,24,39,.82);border:1px solid rgba(255,255,255,.09);box-shadow:0 2px 10px rgba(0,0,0,.28);backdrop-filter:blur(6px);color:#e5e7eb}
 #dsh-keycloak-greeting .dsh-kc-avatar{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;background:linear-gradient(135deg,#6DB9FB,#3650DE)}
 #dsh-keycloak-greeting .dsh-kc-label{white-space:nowrap}
