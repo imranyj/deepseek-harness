@@ -62,8 +62,14 @@
   min-width: 0;
   overflow: hidden;
   background: var(--dsw-specific-sidebar-fill);
-  /* No separator line: the sidebar/panel boundary reads only as the fill
-     step between the sidebar and the opaque centre. */
+  /* A hairline on the trailing edge marks the sidebar/panel boundary where
+     the fill step alone is too faint (the light palette). */
+  box-shadow: inset -1px 0 0 var(--dsw-alias-border-l2);
+}
+
+/* macOS desktop draws this separator on the opaque centre instead. */
+:global([data-platform='darwin']) .sidebarCol {
+  box-shadow: none;
 }
 
 .centerCol {

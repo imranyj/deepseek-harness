@@ -30,6 +30,16 @@
   color: inherit;
 }
 
+/* Session titles sit one weight below workspace and panel rows; the selected
+   Session keeps the heavier weight. */
+.sessionRow .title {
+  font-weight: 400;
+}
+
+.sessionRow.selected .title {
+  font-weight: 500;
+}
+
 .dragPreview {
   background: var(--dsw-specific-sidebar-fill);
 }
