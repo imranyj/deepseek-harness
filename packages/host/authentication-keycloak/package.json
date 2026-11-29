@@ -1,0 +1,30 @@
+{
+  "name": "@local/dsh-host-authentication-keycloak",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Keycloak OpenID Connect single sign-on for the DSH Web GUI.",
+  "exports": {
+    ".": "./index.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/en.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "*"
+  },
+  "engines": {
+    "dsh": "^0.2.3-alpha.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

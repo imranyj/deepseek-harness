@@ -1,0 +1,11 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M18 5.5L28.5 9.2V17.6C28.5 23.7 24.2 28.6 18 30.6C11.8 28.6 7.5 23.7 7.5 17.6V9.2L18 5.5Z" fill="url(#kc-shield)" />
+  <circle cx="18" cy="15" r="3.4" fill="#FFFFFF" />
+  <path d="M16.7 17.6H19.3L20.4 24.4H15.6L16.7 17.6Z" fill="#FFFFFF" />
+  <defs>
+    <linearGradient id="kc-shield" x1="10" y1="7" x2="25" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6DB9FB" />
+      <stop offset="1" stop-color="#3650DE" />
+    </linearGradient>
+  </defs>
+</svg>

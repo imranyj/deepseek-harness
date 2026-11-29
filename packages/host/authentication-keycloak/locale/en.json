@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Keycloak sign-in",
+    "description": "Single sign-on for the Web GUI through a Keycloak OpenID Connect realm. Unauthenticated browser visits are redirected to the realm's login page; a completed sign-in holding one of the required roles mints a DSH session cookie, while the printed launch-token URL keeps working as a recovery path. Configure the realm issuer, client ID, redirect URI, and required roles in the row's config; the confidential client secret is read from the DSH_KEYCLOAK_CLIENT_SECRET credential reference in the DSH launch environment. Signing out via /auth/keycloak/logout clears the cookie and ends the realm session. Turning the plugin off returns the Web GUI to launch-token sign-in only."
+  }
+}
