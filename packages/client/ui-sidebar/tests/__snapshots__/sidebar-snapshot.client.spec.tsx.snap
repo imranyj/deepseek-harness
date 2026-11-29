@@ -45,7 +45,7 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
         >
           <button
             aria-label="New session"
-            class="panelRow"
+            class="panelRow newRow"
             type="button"
           >
             <span
@@ -173,7 +173,7 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
         >
           <button
             aria-label="New session"
-            class="panelRow"
+            class="panelRow newRow"
             type="button"
           >
             <span
@@ -304,7 +304,7 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
         >
           <button
             aria-label="New session"
-            class="panelRow"
+            class="panelRow newRow"
             type="button"
           >
             <span
@@ -432,7 +432,7 @@ exports[`sidebar shell snapshots > renders the expanded column (brand name, pane
         >
           <button
             aria-label="New session"
-            class="panelRow"
+            class="panelRow newRow"
             type="button"
           >
             <span
@@ -565,7 +565,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
         >
           <button
             aria-label="新建会话"
-            class="panelRow"
+            class="panelRow newRow"
             type="button"
           >
             <span
