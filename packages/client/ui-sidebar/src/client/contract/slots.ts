@@ -37,12 +37,13 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
     'sidebar.toggle.badge': { kind: 'single'; scope: 'root'; owner: Record<never, never> }
     /**
      * Brand mark rendered in the expanded brand row and collapsed rail.
-     * Declared by this package's `sidebar` entry; deployments may replace
-     * the shell's fish fallback without replacing the surrounding controls.
+     * Rendered in the collapsed rail's toggle resting state only. Declared
+     * by this package's `sidebar` entry; deployments may replace the shell's
+     * mark fallback without replacing the surrounding controls.
      */
     'sidebar.brand.mark': { kind: 'single'; scope: 'root'; owner: SidebarBrandMarkOwnerProps }
     /**
-     * Brand name rendered beside the expanded mark. Declared by this
+     * Brand name rendered in the expanded brand row. Declared by this
      * package's `sidebar` entry; the shell supplies a generic text fallback.
      */
     'sidebar.brand.name': { kind: 'single'; scope: 'root'; owner: SidebarBrandNameOwnerProps }
@@ -88,13 +89,11 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
      */
     'sidebar.footer.action': { kind: 'list'; scope: 'root'; owner: SidebarFooterActionOwnerProps }
     /**
-     * HOC layer around the inner content of the New-session row — the Tooltip
-     * and button the shell passes as `children`, rendered only while the Peer
-     * may create Sessions. An occupant receives that content and returns it,
-     * possibly wrapped, together with its own controls, so it decorates the
-     * row without adding a wrapper element. Occupants nest around the content
-     * instead of rendering beside it: one that adds nothing must return
-     * `children`, and with no occupant the content renders unchanged.
+     * HOC layer rendered at the end of the panel list, after the navigation
+     * entries, only while the Peer may create Sessions. The shell passes no
+     * `children`: an occupant renders its own controls as panel-list rows, so
+     * one that adds nothing must return an empty result, and with no occupant
+     * the seat renders nothing.
      * Declared by this package's 'sidebar' entry.
      */
     'sidebar.session.action': { kind: 'hoc'; scope: 'root'; owner: SidebarSessionActionOwnerProps }

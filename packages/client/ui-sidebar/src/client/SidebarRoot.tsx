@@ -22,8 +22,8 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 're
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import clsx from 'clsx'
 import {
-  AiOpsMark, IconAppsAddOutlineRegular, IconNewChatOutlineMedium, IconNewChatOutlineRegular,
-  IconPanelLeftOutlineRegular, IconPinFillRegular, focusWithoutRing, isBehindModal, isDarwinDesktop, Menu, ShortcutKeys,
+  AiOpsMark, IconAppsAddOutlineRegular, IconChevronLeftOutlineRegular, IconPanelLeftOutlineRegular,
+  IconPinFillRegular, IconPlusOutlineRegular, focusWithoutRing, isBehindModal, isDarwinDesktop, Menu,
   Tooltip, useModalLayer,
 } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { InjectFace, PropsRenderFactories, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
@@ -288,11 +288,6 @@ export function SidebarRoot({
         {wide && (() => {
           const identity = (
             <span className={css.brandIdentity} aria-hidden="true">
-              <span className={css.brandMark}>
-                {renderSlot('sidebar.brand.mark', { size: 32 }, {
-                  fallback: <AiOpsMark size={32} />,
-                })}
-              </span>
               <span className={css.brandName}>
                 {renderSlot('sidebar.brand.name', {}, {
                   fallback: <span className={css.fallbackBrandName}>{brandTitle}</span>,
@@ -314,37 +309,23 @@ export function SidebarRoot({
               </button>
             )
         })()}
-        {!darwinDesktop && toggle}
+        {/* Non-darwin renders the toggle in the collapsed rail only; expanded
+            state collapses through the chevron beside the brand instead. */}
+        {!darwinDesktop && collapsed && toggle}
+        {wide && !darwinDesktop && (
+          <Tooltip label={toggleLabel} shortcutKeys={shortcut?.keys} delayMs={500} side={captionTooltipSide} portal={drawer}>
+            <button
+              type="button"
+              className={clsx(css.iconButton, css.collapseArrow)}
+              aria-label={toggleLabel}
+              aria-keyshortcuts={shortcut?.aria}
+              onClick={() => { toggleSidebar() }}
+            >
+              <IconChevronLeftOutlineRegular size={16} />
+            </button>
+          </Tooltip>
+        )}
       </div>
-
-      {/* The label fades before the hover/focus shortcut, including on translucent backgrounds. */}
-      {canStartSession && (
-        <div className={css.newSessionRow}>
-          {renderSlot('sidebar.session.action', { wide }, {
-            children: (
-              <Tooltip label={t('session.new.label')} shortcutKeys={newShortcut?.keys} delayMs={500} side={captionTooltipSide} disabled={wide}>
-                <button
-                  type="button"
-                  className={css.newSession}
-                  aria-label={t('session.new.label')}
-                  aria-keyshortcuts={newShortcut?.aria}
-                  onClick={openNewSession}
-                >
-                  <span className={css.newSessionLabelMask}><span className={css.newSessionContent}>
-                    {wide
-                      ? <IconNewChatOutlineMedium size={14} />
-                      : <IconNewChatOutlineRegular size={windowsTitlebar ? 16 : 18} />}
-                    {wide && <span className={clsx(css.newSessionLabel, css.wide)}>{t('session.new')}</span>}
-                  </span></span>
-                  {wide && newShortcut !== undefined && newShortcut.keys.length > 0 && <span className={css.newSessionShortcut} aria-hidden="true">
-                    <ShortcutKeys keys={newShortcut.keys} />
-                  </span>}
-                </button>
-              </Tooltip>
-            ),
-          })}
-        </div>
-      )}
 
       <div className={css.scrollRegion}>
         <div
@@ -352,25 +333,43 @@ export function SidebarRoot({
           className={css.scrollArea}
           data-sidebar-scrollport={wide ? '' : undefined}
         >
-          {panels.length > 0 && (
+          {(canStartSession || panels.length > 0) && (
             <nav className={css.panelList} aria-label={t('panels.label')}>
-              {panels.filter(({ id }) => id === FIXED_PANEL_ID || !hasEntryActions || !unpinned.includes(id)).map(({ id, label }) => (
-                <PanelRow
-                  key={id}
-                  id={id}
-                  label={label}
-                  wide={wide}
-                  unpinLabel={t('panels.unpin', { name: label })}
-                  unpinTooltip={t('panels.unpinTooltip')}
-                  canUnpin={hasEntryActions && id !== FIXED_PANEL_ID}
-                  setPinned={setPinned}
-                  usePanelInfo={usePanelInfo}
-                  selectPanel={selectPanel}
-                  trackEntryClick={trackEntryClick}
-                  renderFactorySlot={renderFactorySlot}
-                />
-              ))}
-              {hasEntryActions && (
+              {/* New Session rides the panel list as its first entry (the collapsed
+                  rail keeps it as the icon-only row); the session-action seat below
+                  the entries renders occupant-only content. */}
+              {canStartSession && (
+                <button
+                  type="button"
+                  className={css.panelRow}
+                  aria-label={t('session.new.label')}
+                  aria-keyshortcuts={newShortcut?.aria}
+                  data-modal-autofocus={drawer || undefined}
+                  onClick={openNewSession}
+                >
+                  <span className={css.panelGlyph} aria-hidden="true"><IconPlusOutlineRegular size={16} /></span>
+                  {wide && <span className={css.panelTitle}>{t('session.new.menu')}</span>}
+                </button>
+              )}
+              {panels.length > 0 && panels
+                .filter(({ id }) => id === FIXED_PANEL_ID || !hasEntryActions || !unpinned.includes(id))
+                .map(({ id, label }) => (
+                  <PanelRow
+                    key={id}
+                    id={id}
+                    label={label}
+                    wide={wide}
+                    unpinLabel={t('panels.unpin', { name: label })}
+                    unpinTooltip={t('panels.unpinTooltip')}
+                    canUnpin={hasEntryActions && id !== FIXED_PANEL_ID}
+                    setPinned={setPinned}
+                    usePanelInfo={usePanelInfo}
+                    selectPanel={selectPanel}
+                    trackEntryClick={trackEntryClick}
+                    renderFactorySlot={renderFactorySlot}
+                  />
+                ))}
+              {panels.length > 0 && hasEntryActions && (
                 <PanelMoreMenu
                   wide={wide}
                   label={t('panels.more')}
@@ -387,6 +386,9 @@ export function SidebarRoot({
                   renderSlot={renderSlot}
                 />
               )}
+              {/* Session-action occupants (e.g. an import action) render as
+                  panel-list rows; the seat carries no children of its own. */}
+              {renderSlot('sidebar.session.action', { wide }, { children: null })}
             </nav>
           )}
           <div className={css.regionArea}>

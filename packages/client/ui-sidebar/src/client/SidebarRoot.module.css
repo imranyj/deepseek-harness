@@ -69,20 +69,12 @@
   transform: translateY(1px);
 }
 
-:global([data-windows-titlebar]) .brandMark {
-  transform: translateX(1px);
-}
-
 :global([data-windows-titlebar]) .brandName {
   font-weight: 400;
 }
 
 :global([data-windows-titlebar]) .root.collapsed {
   padding: 0;
-}
-
-:global([data-windows-titlebar]) .root:not(.collapsed) .newSessionRow {
-  margin-top: 6px;
 }
 
 :global([data-windows-titlebar]) .collapsed .panelList,
@@ -95,24 +87,31 @@
   --dsh-windows-menu-start: 84px;
 }
 
-:global([data-windows-titlebar]) .collapsed .newSession {
-  position: fixed;
-  top: calc((var(--dsh-windows-titlebar-height) - 28px) / 2);
-  left: 48px;
-  margin: 0;
-  padding: 0;
-  border: none;
-  z-index: 30;
-  -webkit-app-region: no-drag;
+:global([data-windows-titlebar]) .railIn /* The collapse affordance: a small bordered square beside the brand, per the
+   deployment's reference design. Geometry comes from .iconButton. */
+.collapseArrow {
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
 }
 
-:global([data-windows-titlebar]) .railIn .iconButton,
-:global([data-windows-titlebar]) .railIn .newSession {
+@media (hover: hover) {
+  .collapseArrow:hover {
+    color: var(--dsw-alias-label-primary);
+    background: var(--dsw-alias-interactive-bg-hover);
+  }
+}
+
+.collapseArrow:focus-visible {
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: -2px;
+}
+
+.iconButton {
   animation: none;
 }
 
-:global([data-windows-titlebar]) .collapsed .toggle,
-:global([data-windows-titlebar]) .collapsed .newSession {
+:global([data-windows-titlebar]) .collapsed .toggle {
   width: 28px;
   height: 28px;
   border-radius: var(--dsw-radius-sm);
@@ -165,14 +164,9 @@
    rail right edge over the remaining 150ms of the AppFrame track transition.
    The bottom-pinned settings seat shares their opacity timeline but stays
    horizontally fixed. Only a live collapse gets .railIn; a cold collapsed
-   render stays static.
-   The New Session row renders its content through the `sidebar.session.action`
-   HOC slot, whose `display: contents` outlet anchor sits between the row and
-   its content. The shell's New-session button and the occupant's own controls
-   are that anchor's children, so the fade targets them through the anchor; the
-   boxless anchor itself cannot carry an animation. */
+   render stays static. */
+
 .railIn .iconButton,
-.railIn .newSessionRow > :global([data-slot='sidebar.session.action']) > *,
 .railIn .panelList,
 .railIn .regionArea {
   animation: rail-in 150ms var(--ds-ease-in-out) backwards;
@@ -248,7 +242,9 @@
   justify-content: flex-end;
   gap: 8px;
   height: 60px;
-  padding: 8px 0 8px 8px;
+  /* 12px matches the navigation rows' content inset (root 8 + row 12 - paint
+     inset 3), so the brand aligns with the menu items below. */
+  padding: 8px 0 8px 12px;
   margin-bottom: 0;
   box-sizing: border-box;
   overflow: hidden;
@@ -297,27 +293,21 @@
   min-width: 0;
 }
 
-.brandMark {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .brandName {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-width: 0;
   height: 32px;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 32px;
   letter-spacing: 0.04em;
 }
 
 .fallbackBrandName {
-  font-size: 18px;
+  font-size: 20px;
+  font-weight: 700;
   letter-spacing: 0px;
   white-space: nowrap;
 }
@@ -385,139 +375,6 @@
    secondary icon-button ink. */
 .collapsed .iconButton {
   color: var(--dsw-alias-label-primary);
-}
-
-/* New session fills the row; the session-action HOC layer renders it, then the occupant's controls. */
-.newSessionRow {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 calc(var(--dsh-sidebar-paint-inset) + 1px) 6px;
-}
-
-/* New Session: 38px bar, 12px radius (figma 133:7634 geometry, squared-off
-   corners); collapsed it renders as the rail's plain icon control. */
-.newSession {
-  container-type: inline-size;
-  position: relative;
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  height: 38px;
-  padding: 8px 12px;
-  margin: 0;
-  box-sizing: border-box;
-  border: 0.5px solid var(--dsw-alias-border-l3);
-  border-radius: var(--dsw-radius-md);
-  background: var(--dsw-alias-button-elevated-fill);
-  color: var(--dsw-alias-label-primary);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 22px;
-  cursor: pointer;
-  overflow: hidden;
-}
-
-@media (hover: hover) {
-  .newSession:hover {
-    background: var(--dsw-alias-button-floating-hover);
-  }
-}
-
-/* macOS: the themed elevated fill reads as a foreign slab on the vibrancy
-   sidebar; a white wash sits in the glass like native macOS sidebar
-   controls; the glass tokens lower its alpha in dark mode. */
-:global([data-platform='darwin']) :where(.root:not([role='dialog'])) .newSession {
-  background: var(--dsw-specific-sidebar-glass-fill);
-}
-
-@media (hover: hover) {
-  :global([data-platform='darwin']) :where(.root:not([role='dialog'])) .newSession:hover {
-    background: var(--dsw-specific-sidebar-glass-hover);
-  }
-}
-
-/* The rail stacks the occupant's controls under the New session icon. */
-.collapsed .newSessionRow {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  margin: 0 0 12px;
-}
-
-.collapsed .newSession {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  margin: 0;
-  gap: 0;
-  border-color: transparent;
-  background: transparent;
-}
-
-@media (hover: hover) {
-  .collapsed .newSession:hover {
-    background-color: var(--dsw-alias-interactive-bg-hover);
-  }
-}
-
-:global([data-platform='darwin']) :where(.root:not([role='dialog'])).collapsed .newSession {
-  background: var(--dsw-specific-sidebar-glass-collapsed-fill);
-}
-
-@media (hover: hover) {
-  :global([data-platform='darwin']) :where(.root:not([role='dialog'])).collapsed .newSession:hover {
-    background: var(--dsw-specific-sidebar-glass-collapsed-hover);
-  }
-}
-
-.newSessionLabel {
-  max-width: 200px;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.collapsed .newSessionLabel {
-  max-width: 0;
-}
-
-.newSessionLabelMask { flex: 1; min-width: 0; }
-
-.newSession:focus-visible .newSessionLabelMask:has(+ .newSessionShortcut) {
-  overflow: hidden;
-  mask-image: linear-gradient(to right, black calc(100% - 16px), transparent);
-}
-
-@media (hover: hover) {
-  .newSession:hover .newSessionLabelMask:has(+ .newSessionShortcut) {
-    overflow: hidden;
-    mask-image: linear-gradient(to right, black calc(100% - 16px), transparent);
-  }
-}
-.newSessionContent { display: flex; width: 100cqw; align-items: center; justify-content: center; gap: 6px; }
-.newSessionContent > svg { flex: none; }
-
-.newSessionShortcut {
-  opacity: 0;
-  display: inline-flex;
-  flex: none;
-  pointer-events: none;
-  font-weight: 400;
-}
-
-.newSession:focus-visible .newSessionShortcut {
-  opacity: 1;
-}
-
-@media (hover: hover) {
-  .newSession:hover .newSessionShortcut {
-    opacity: 1;
-  }
 }
 
 .scrollRegion {
@@ -839,7 +696,6 @@
   .wide,
   .fading > *,
   .railIn .iconButton,
-  .railIn .newSessionRow > :global([data-slot='sidebar.session.action']) > *,
   .railIn .panelList,
   .railIn .footArea,
   .railIn .regionArea {

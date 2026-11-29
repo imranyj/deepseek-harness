@@ -63,24 +63,23 @@ describe('sidebar shell snapshots', () => {
     await runtime.dispose()
   })
 
-  it('renders the expanded column (wordmark, capsule, empty holes)', async () => {
+  it('renders the expanded column (brand name, panel entries, empty holes)', async () => {
     const { runtime } = await bench({ locale: 'en' })
     const slot = runtime.renderSlot('sidebar', { collapsed: false, width: 300, drawer: false })
-    // Wordmark + capsule both start a session in the expanded state.
+    // The brand and the New entry both start a session in the expanded state.
     expect(slot.view.getAllByRole('button', { name: 'New session' })).toHaveLength(2)
     expect(slot.container).toMatchSnapshot()
     await runtime.dispose()
   })
 
-  it('renders the New-session content through the unoccupied session-action HOC layer', async () => {
+  it('renders the unoccupied session-action layer empty inside the panel list', async () => {
     const { runtime } = await bench({ locale: 'en' })
     const slot = runtime.renderSlot('sidebar', { collapsed: false, width: 300, drawer: false })
     const layer = slot.container.querySelector('[data-slot="sidebar.session.action"]')
-    // With no occupant the layer renders the owner's content unchanged, so the
-    // capsule keeps its box and no wrapper element joins the row.
-    expect(layer?.children).toHaveLength(1)
-    expect(layer?.firstElementChild?.getAttribute('aria-label')).toBe('New session')
-    expect(layer?.firstElementChild?.tagName).toBe('BUTTON')
+    // The seat carries no children; with no occupant it renders nothing.
+    expect(layer).not.toBeNull()
+    expect(layer?.children).toHaveLength(0)
+    expect(slot.view.getByRole('navigation').contains(layer)).toBe(true)
     await runtime.dispose()
   })
 
@@ -89,11 +88,12 @@ describe('sidebar shell snapshots', () => {
     const slot = runtime.renderSlot('sidebar', { collapsed: false, width: 300, drawer: false })
     const shell = slot.container.firstElementChild
     slot.update({ collapsed: true, width: 56, drawer: false })
-    // The wide content (wordmark shortcut) unmounts at the 150ms settle;
-    // only the rail's capsule remains a New-session button.
+    // The wide content unmounts at the 150ms settle; only the rail's
+    // icon-only New entry remains a New-session button, title hidden.
     await waitFor(() => {
       expect(slot.view.getAllByRole('button', { name: 'New session' })).toHaveLength(1)
     })
+    expect(slot.view.getAllByRole('button', { name: 'New session' })[0]!.textContent).toBe('')
     expect(slot.container).toMatchSnapshot()
     // Same tree position: the owner flip re-rendered the shell in place.
     expect(slot.container.firstElementChild).toBe(shell)

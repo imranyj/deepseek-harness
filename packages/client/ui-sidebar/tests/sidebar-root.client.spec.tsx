@@ -3,7 +3,7 @@ import { contextMenuHook } from '@deepseek-ai/dsh-client-test-runtime'
 import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots'
 import type { ShortcutCatalogEntry, ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { Menu, Modal, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives'
 import { allowAllAccess, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
 import type { ReactNode } from 'react'
@@ -150,9 +150,9 @@ describe('SidebarRoot shell', () => {
     const viewport = document.querySelector('[data-sidebar-scrollport]')!
     expect(viewport.contains(screen.getByRole('navigation'))).toBe(true)
     expect(viewport.contains(screen.getByTestId('region'))).toBe(true)
-    for (const button of screen.getAllByRole('button', { name: 'New session' })) {
-      expect(viewport.contains(button)).toBe(false)
-    }
+    // New Session rides the navigation as a panel-list entry, inside the viewport.
+    const navigation = screen.getByRole('navigation', { name: 'Global panels' })
+    expect(within(navigation).getAllByRole('button', { name: 'New session' }).length).toBe(1)
     expect(viewport.contains(screen.getByTestId('settings-seat'))).toBe(false)
     expect(viewport.contains(screen.getByTestId('footer-action-seat'))).toBe(false)
   })
@@ -179,11 +179,6 @@ describe('SidebarRoot shell', () => {
     for (const button of screen.getAllByRole('button', { name: 'New session' })) {
       expect(button.getAttribute('aria-keyshortcuts')).toBe('Control+N')
     }
-    const expanded = screen.getAllByRole('button', { name: 'New session' }).find(button => button.querySelector('kbd') !== null)!
-    fireEvent.pointerEnter(expanded)
-    fireEvent.focus(expanded)
-    expect(screen.queryByRole('tooltip')).toBeNull()
-    expect(Array.from(expanded.querySelectorAll('kbd'), key => key.textContent)).toEqual(['Ctrl', 'N'])
     cleanup()
     document.documentElement.dataset.platform = 'darwin'
     render(<HeaderLeadingControls toggleSidebar={vi.fn()} startSession={vi.fn()} selectPanel={vi.fn()} trackEntryClick={vi.fn()} t={t}
@@ -202,7 +197,8 @@ describe('SidebarRoot shell', () => {
     // Occupied brand slots keep New Session even when the build carries a version.
     vi.stubEnv('DSH_CLIENT_VERSION', '1.2.3')
     const b = mountShell()
-    expect(screen.getByTestId('custom-brand-mark')).toBeTruthy()
+    // The mark slot shows only in the collapsed rail; expanded keeps the name alone.
+    expect(screen.queryByTestId('custom-brand-mark')).toBeNull()
     expect(screen.getByTestId('custom-brand-name')).toBeTruthy()
     // Expanded, both the wordmark and the capsule start a session and report a sidebar New Session click first.
     const starters = screen.getAllByRole('button', { name: 'New session' })
@@ -251,7 +247,7 @@ describe('SidebarRoot shell', () => {
     // Neither the brand row nor the dedicated button starts a Session; the brand still renders.
     expect(useRemoteAccess).toHaveBeenCalledWith('session/create')
     expect(screen.queryByRole('button', { name: 'New session' })).toBeNull()
-    expect(screen.getByTestId('brand-mark')).toBeTruthy()
+    expect(screen.queryByTestId('brand-mark')).toBeNull()
     expect(screen.getByTestId('brand-name')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }))
     expect(toggleSidebar).toHaveBeenCalledOnce()
@@ -307,11 +303,11 @@ describe('SidebarRoot shell', () => {
     expect(b.settingsOwner().wide).toBe(true)
     expect(b.footerActionOwner().wide).toBe(true)
     expect(b.sessionActionOwner().wide).toBe(true)
-    // The HOC layer receives the New-session row content as its children.
-    expect(b.sessionActionChildren()).toBeTruthy()
-    // Session actions follow New session inside the same row.
-    const newSession = screen.getAllByRole('button', { name: 'New session' }).at(-1)
-    expect(newSession?.nextElementSibling).toBe(screen.getByTestId('session-action-seat'))
+    // The seat carries no children: occupants render their own panel-list rows.
+    expect(b.sessionActionChildren()).toBeNull()
+    // The seat renders inside the panel list, after the navigation entries.
+    const navigation = screen.getByRole('navigation')
+    expect(navigation.contains(screen.getByTestId('session-action-seat'))).toBe(true)
     // Expanded: the request is a no-op (no accidental collapse).
     b.regionOwner().expandSidebar()
     expect(b.toggleSidebar).not.toHaveBeenCalled()
@@ -388,8 +384,12 @@ describe('SidebarRoot shell', () => {
 it('keeps the macOS sidebar toggle in its top strip', () => {
   document.documentElement.dataset.platform = 'darwin'
   const shell = mountShell()
+  vi.useFakeTimers()
   fireEvent.click(screen.getByRole('button', { name: en['toggle.collapse'] }))
   expect(shell.toggleSidebar).toHaveBeenCalledOnce()
+  shell.rerender({ collapsed: true })
+  // The crossfade settles before the rail's brand mark takes over.
+  act(() => { vi.advanceTimersByTime(200) })
   // The brand stays part of the logo row's window-drag surface: no button
   // role (the drag-row controls rule would subtract it); only the dedicated
   // New Session capsule starts a session.
@@ -477,14 +477,6 @@ describe('Windows caption tooltips', () => {
     },
   )
 
-  it('drops the collapsed New Session bubble below the caption as well', () => {
-    vi.useFakeTimers()
-    document.documentElement.setAttribute('data-windows-titlebar', '')
-    mountShell({ collapsed: true, width: 0 })
-    hover(screen.getByRole('button', { name: 'New session' }))
-    expect(screen.getByRole('tooltip').getAttribute('data-side')).toBe('bottom')
-  })
-
   it('keeps the ordinary Web bubble beside its anchor', () => {
     vi.useFakeTimers()
     mountShell({ collapsed: true, width: 0 })
@@ -512,7 +504,8 @@ it('retains drawer content through close and restores focus without entering an 
     const dialog = screen.getByRole('dialog', { name: 'Navigation' })
     expect(dialog.getAttribute('aria-modal')).toBe('true')
     expect(dialog.getAttribute('data-shortcut-modal')).toBe('sidebar')
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Collapse sidebar' }))
+    // The drawer autofocuses the New entry (the first navigation row).
+    expect(document.activeElement).toBe(screen.getAllByRole('button', { name: 'New session' }).at(-1)!)
     expect(dialog.contains(document.activeElement)).toBe(true)
     const region = screen.getByTestId('region')
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' })

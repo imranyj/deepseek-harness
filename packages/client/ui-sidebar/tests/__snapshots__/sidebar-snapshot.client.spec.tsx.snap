@@ -34,41 +34,38 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
       </button>
     </div>
     <div
-      class="newSessionRow"
-    >
-      <div
-        data-slot="sidebar.session.action"
-        style="display: contents;"
-      >
-        <button
-          aria-label="New session"
-          class="newSession"
-          type="button"
-        >
-          <span
-            class="newSessionLabelMask"
-          >
-            <span
-              class="newSessionContent"
-            >
-              <svg
-                aria-hidden="true"
-                data-content="6e5e38f3"
-                data-icon="dsw-icon-new-chat-outline-regular"
-                height="16"
-                width="16"
-              />
-            </span>
-          </span>
-        </button>
-      </div>
-    </div>
-    <div
       class="scrollRegion"
     >
       <div
         class="scrollArea"
       >
+        <nav
+          aria-label="Global panels"
+          class="panelList"
+        >
+          <button
+            aria-label="New session"
+            class="panelRow"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="panelGlyph"
+            >
+              <svg
+                aria-hidden="true"
+                data-content="c04850e4"
+                data-icon="dsw-icon-plus-outline-regular"
+                height="16"
+                width="16"
+              />
+            </span>
+          </button>
+          <div
+            data-slot="sidebar.session.action"
+            style="display: contents;"
+          />
+        </nav>
         <div
           class="regionArea"
         >
@@ -130,23 +127,6 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
           class="brandIdentity"
         >
           <span
-            class="brandMark"
-          >
-            <div
-              data-slot="sidebar.brand.mark"
-              style="display: contents;"
-            >
-              <svg
-                aria-hidden="true"
-                data-content="24fd5f13"
-                fill="none"
-                height="32"
-                viewBox="0 0 24 24"
-                width="32"
-              />
-            </div>
-          </span>
-          <span
             class="brandName"
           >
             <div
@@ -164,54 +144,17 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
       </button>
       <button
         aria-label="Collapse sidebar"
-        class="iconButton toggle"
-        data-sidebar-toggle="true"
+        class="iconButton collapseArrow"
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="panelIcon"
-          data-content="d95b7908"
-          data-icon="dsw-icon-panel-left-outline-regular"
+          data-content="06ac9ef3"
+          data-icon="dsw-icon-chevron-left-outline-regular"
           height="16"
           width="16"
         />
       </button>
-    </div>
-    <div
-      class="newSessionRow"
-    >
-      <div
-        data-slot="sidebar.session.action"
-        style="display: contents;"
-      >
-        <button
-          aria-label="New session"
-          class="newSession"
-          type="button"
-        >
-          <span
-            class="newSessionLabelMask"
-          >
-            <span
-              class="newSessionContent"
-            >
-              <svg
-                aria-hidden="true"
-                data-content="532cf99a"
-                data-icon="dsw-icon-new-chat-outline-medium"
-                height="14"
-                width="14"
-              />
-              <span
-                class="newSessionLabel wide"
-              >
-                New Session
-              </span>
-            </span>
-          </span>
-        </button>
-      </div>
     </div>
     <div
       class="scrollRegion"
@@ -220,6 +163,38 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
         class="scrollArea"
         data-sidebar-scrollport=""
       >
+        <nav
+          aria-label="Global panels"
+          class="panelList"
+        >
+          <button
+            aria-label="New session"
+            class="panelRow"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="panelGlyph"
+            >
+              <svg
+                aria-hidden="true"
+                data-content="c04850e4"
+                data-icon="dsw-icon-plus-outline-regular"
+                height="16"
+                width="16"
+              />
+            </span>
+            <span
+              class="panelTitle"
+            >
+              New
+            </span>
+          </button>
+          <div
+            data-slot="sidebar.session.action"
+            style="display: contents;"
+          />
+        </nav>
         <div
           class="regionArea"
         >
@@ -310,41 +285,38 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
       </button>
     </div>
     <div
-      class="newSessionRow"
-    >
-      <div
-        data-slot="sidebar.session.action"
-        style="display: contents;"
-      >
-        <button
-          aria-label="New session"
-          class="newSession"
-          type="button"
-        >
-          <span
-            class="newSessionLabelMask"
-          >
-            <span
-              class="newSessionContent"
-            >
-              <svg
-                aria-hidden="true"
-                data-content="6e5e38f3"
-                data-icon="dsw-icon-new-chat-outline-regular"
-                height="18"
-                width="18"
-              />
-            </span>
-          </span>
-        </button>
-      </div>
-    </div>
-    <div
       class="scrollRegion"
     >
       <div
         class="scrollArea"
       >
+        <nav
+          aria-label="Global panels"
+          class="panelList"
+        >
+          <button
+            aria-label="New session"
+            class="panelRow"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="panelGlyph"
+            >
+              <svg
+                aria-hidden="true"
+                data-content="c04850e4"
+                data-icon="dsw-icon-plus-outline-regular"
+                height="16"
+                width="16"
+              />
+            </span>
+          </button>
+          <div
+            data-slot="sidebar.session.action"
+            style="display: contents;"
+          />
+        </nav>
         <div
           class="regionArea"
         >
@@ -383,7 +355,7 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
 </div>
 `;
 
-exports[`sidebar shell snapshots > renders the expanded column (wordmark, capsule, empty holes) 1`] = `
+exports[`sidebar shell snapshots > renders the expanded column (brand name, panel entries, empty holes) 1`] = `
 <div
   data-slot="sidebar"
   style="display: contents;"
@@ -406,23 +378,6 @@ exports[`sidebar shell snapshots > renders the expanded column (wordmark, capsul
           class="brandIdentity"
         >
           <span
-            class="brandMark"
-          >
-            <div
-              data-slot="sidebar.brand.mark"
-              style="display: contents;"
-            >
-              <svg
-                aria-hidden="true"
-                data-content="24fd5f13"
-                fill="none"
-                height="32"
-                viewBox="0 0 24 24"
-                width="32"
-              />
-            </div>
-          </span>
-          <span
             class="brandName"
           >
             <div
@@ -440,54 +395,17 @@ exports[`sidebar shell snapshots > renders the expanded column (wordmark, capsul
       </button>
       <button
         aria-label="Collapse sidebar"
-        class="iconButton toggle"
-        data-sidebar-toggle="true"
+        class="iconButton collapseArrow"
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="panelIcon"
-          data-content="d95b7908"
-          data-icon="dsw-icon-panel-left-outline-regular"
+          data-content="06ac9ef3"
+          data-icon="dsw-icon-chevron-left-outline-regular"
           height="16"
           width="16"
         />
       </button>
-    </div>
-    <div
-      class="newSessionRow"
-    >
-      <div
-        data-slot="sidebar.session.action"
-        style="display: contents;"
-      >
-        <button
-          aria-label="New session"
-          class="newSession"
-          type="button"
-        >
-          <span
-            class="newSessionLabelMask"
-          >
-            <span
-              class="newSessionContent"
-            >
-              <svg
-                aria-hidden="true"
-                data-content="532cf99a"
-                data-icon="dsw-icon-new-chat-outline-medium"
-                height="14"
-                width="14"
-              />
-              <span
-                class="newSessionLabel wide"
-              >
-                New Session
-              </span>
-            </span>
-          </span>
-        </button>
-      </div>
     </div>
     <div
       class="scrollRegion"
@@ -496,6 +414,38 @@ exports[`sidebar shell snapshots > renders the expanded column (wordmark, capsul
         class="scrollArea"
         data-sidebar-scrollport=""
       >
+        <nav
+          aria-label="Global panels"
+          class="panelList"
+        >
+          <button
+            aria-label="New session"
+            class="panelRow"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="panelGlyph"
+            >
+              <svg
+                aria-hidden="true"
+                data-content="c04850e4"
+                data-icon="dsw-icon-plus-outline-regular"
+                height="16"
+                width="16"
+              />
+            </span>
+            <span
+              class="panelTitle"
+            >
+              New
+            </span>
+          </button>
+          <div
+            data-slot="sidebar.session.action"
+            style="display: contents;"
+          />
+        </nav>
         <div
           class="regionArea"
         >
@@ -557,23 +507,6 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
           class="brandIdentity"
         >
           <span
-            class="brandMark"
-          >
-            <div
-              data-slot="sidebar.brand.mark"
-              style="display: contents;"
-            >
-              <svg
-                aria-hidden="true"
-                data-content="24fd5f13"
-                fill="none"
-                height="32"
-                viewBox="0 0 24 24"
-                width="32"
-              />
-            </div>
-          </span>
-          <span
             class="brandName"
           >
             <div
@@ -591,54 +524,17 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
       </button>
       <button
         aria-label="收起侧边栏"
-        class="iconButton toggle"
-        data-sidebar-toggle="true"
+        class="iconButton collapseArrow"
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="panelIcon"
-          data-content="d95b7908"
-          data-icon="dsw-icon-panel-left-outline-regular"
+          data-content="06ac9ef3"
+          data-icon="dsw-icon-chevron-left-outline-regular"
           height="16"
           width="16"
         />
       </button>
-    </div>
-    <div
-      class="newSessionRow"
-    >
-      <div
-        data-slot="sidebar.session.action"
-        style="display: contents;"
-      >
-        <button
-          aria-label="新建会话"
-          class="newSession"
-          type="button"
-        >
-          <span
-            class="newSessionLabelMask"
-          >
-            <span
-              class="newSessionContent"
-            >
-              <svg
-                aria-hidden="true"
-                data-content="532cf99a"
-                data-icon="dsw-icon-new-chat-outline-medium"
-                height="14"
-                width="14"
-              />
-              <span
-                class="newSessionLabel wide"
-              >
-                新会话
-              </span>
-            </span>
-          </span>
-        </button>
-      </div>
     </div>
     <div
       class="scrollRegion"
@@ -647,6 +543,38 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
         class="scrollArea"
         data-sidebar-scrollport=""
       >
+        <nav
+          aria-label="全局面板"
+          class="panelList"
+        >
+          <button
+            aria-label="新建会话"
+            class="panelRow"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="panelGlyph"
+            >
+              <svg
+                aria-hidden="true"
+                data-content="c04850e4"
+                data-icon="dsw-icon-plus-outline-regular"
+                height="16"
+                width="16"
+              />
+            </span>
+            <span
+              class="panelTitle"
+            >
+              新建
+            </span>
+          </button>
+          <div
+            data-slot="sidebar.session.action"
+            style="display: contents;"
+          />
+        </nav>
         <div
           class="regionArea"
         >
