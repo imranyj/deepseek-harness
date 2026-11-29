@@ -74,21 +74,26 @@ const GREETING_GLOBAL_NAME = '__DSH_KEYCLOAK_USER__'
 /**
  * Greeting chip stylesheet, rendered as a head `style` row. The container
  * itself ignores pointer events so the chip never blocks GUI clicks outside
- * its own bounds. Anchored above the sidebar's bottom-left account ("More")
- * button: `bottom` keeps it tracking that button at any viewport height.
- * The palette follows the GUI theme signal `body[data-ds-dark-theme]`, which
- * its presenter toggles on every theme change, so both schemes are correct
- * and recolor live without any script here.
+ * its own bounds. Pressing the chip opens a one-row menu above it holding
+ * Sign out. The chip sits at the sidebar foot: its left edge is the
+ * sidebar row inset (8px + 3px paint inset) and its avatar starts on the row
+ * content edge (9px row padding), so it aligns with the panel rows above it.
  */
 const GREETING_STYLE = `
-#dsh-keycloak-greeting{position:fixed;left:12px;bottom:48px;z-index:2147483000;font:12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none}
-#dsh-keycloak-greeting .dsh-kc-chip{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid rgba(15,23,42,.10);box-shadow:0 2px 10px rgba(15,23,42,.14);backdrop-filter:blur(6px);color:#1f2937}
-body[data-ds-dark-theme] #dsh-keycloak-greeting .dsh-kc-chip{background:rgba(17,24,39,.82);border-color:rgba(255,255,255,.09);box-shadow:0 2px 10px rgba(0,0,0,.28);color:#e5e7eb}
-#dsh-keycloak-greeting .dsh-kc-avatar{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;background:linear-gradient(135deg,#6DB9FB,#3650DE)}
-#dsh-keycloak-greeting .dsh-kc-label{white-space:nowrap}
-#dsh-keycloak-greeting .dsh-kc-signout{color:#1d4ed8;text-decoration:none;margin-left:2px;white-space:nowrap}
-body[data-ds-dark-theme] #dsh-keycloak-greeting .dsh-kc-signout{color:#8ab4f8}
-#dsh-keycloak-greeting .dsh-kc-signout:hover{text-decoration:underline}
+#dsh-keycloak-greeting{position:fixed;left:11px;bottom:12px;z-index:2147483000;font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none;color:#1f2937}
+body[data-ds-dark-theme] #dsh-keycloak-greeting{color:#e5e7eb}
+#dsh-keycloak-greeting .dsh-kc-chip{pointer-events:auto;display:flex;align-items:center;gap:8px;margin:0;padding:6px 9px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#dsh-keycloak-greeting .dsh-kc-chip:hover,#dsh-keycloak-greeting .dsh-kc-chip[aria-expanded="true"]{background:rgba(15,23,42,.06)}
+body[data-ds-dark-theme] #dsh-keycloak-greeting .dsh-kc-chip:hover,body[data-ds-dark-theme] #dsh-keycloak-greeting .dsh-kc-chip[aria-expanded="true"]{background:rgba(255,255,255,.08)}
+#dsh-keycloak-greeting .dsh-kc-chip:focus-visible,#dsh-keycloak-greeting .dsh-kc-signout:focus-visible{outline:2px solid #3650DE;outline-offset:-2px}
+#dsh-keycloak-greeting .dsh-kc-avatar{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;background:linear-gradient(135deg,#6DB9FB,#3650DE)}
+#dsh-keycloak-greeting .dsh-kc-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#dsh-keycloak-greeting .dsh-kc-menu{pointer-events:auto;min-width:140px;margin:0 0 4px;padding:4px;border-radius:10px;background:#fff;border:1px solid rgba(15,23,42,.10);box-shadow:0 4px 16px rgba(15,23,42,.14)}
+#dsh-keycloak-greeting .dsh-kc-menu[hidden]{display:none}
+body[data-ds-dark-theme] #dsh-keycloak-greeting .dsh-kc-menu{background:#1f2430;border-color:rgba(255,255,255,.10);box-shadow:0 4px 16px rgba(0,0,0,.4)}
+#dsh-keycloak-greeting .dsh-kc-signout{display:block;padding:6px 10px;border-radius:6px;color:inherit;text-decoration:none;white-space:nowrap}
+#dsh-keycloak-greeting .dsh-kc-signout:hover{background:rgba(15,23,42,.06)}
+body[data-ds-dark-theme] #dsh-keycloak-greeting .dsh-kc-signout:hover{background:rgba(255,255,255,.08)}
 `.trim()
 
 /**
@@ -109,8 +114,11 @@ const GREETING_SCRIPT = `
     if (document.getElementById('dsh-keycloak-greeting') !== null) return
     var host = document.createElement('div')
     host.id = 'dsh-keycloak-greeting'
-    var chip = document.createElement('div')
+    var chip = document.createElement('button')
+    chip.type = 'button'
     chip.className = 'dsh-kc-chip'
+    chip.setAttribute('aria-haspopup', 'menu')
+    chip.setAttribute('aria-expanded', 'false')
     var avatar = document.createElement('span')
     avatar.className = 'dsh-kc-avatar'
     var parts = display.split(/\\s+/).filter(Boolean)
@@ -119,12 +127,34 @@ const GREETING_SCRIPT = `
     var label = document.createElement('span')
     label.className = 'dsh-kc-label'
     label.textContent = 'Welcome, ' + display
+    var menu = document.createElement('div')
+    menu.className = 'dsh-kc-menu'
+    menu.setAttribute('role', 'menu')
+    menu.hidden = true
     var signOut = document.createElement('a')
     signOut.className = 'dsh-kc-signout'
+    signOut.setAttribute('role', 'menuitem')
     signOut.href = '/auth/keycloak/logout'
     signOut.textContent = 'Sign out'
-    chip.append(avatar, label, signOut)
-    host.append(chip)
+    menu.append(signOut)
+    var setOpen = function (open) {
+      menu.hidden = !open
+      chip.setAttribute('aria-expanded', open ? 'true' : 'false')
+    }
+    chip.addEventListener('click', function () {
+      setOpen(menu.hidden)
+      if (!menu.hidden) signOut.focus()
+    })
+    document.addEventListener('pointerdown', function (event) {
+      if (!menu.hidden && !host.contains(event.target)) setOpen(false)
+    })
+    host.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || menu.hidden) return
+      setOpen(false)
+      chip.focus()
+    })
+    chip.append(avatar, label)
+    host.append(menu, chip)
     document.body.append(host)
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount)
