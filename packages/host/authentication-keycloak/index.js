@@ -18,6 +18,10 @@
  *   owner Peer for that cookie on every page, API, and WebSocket request.
  * - `/auth/keycloak/logout` clears the cookie and redirects to the realm's
  *   end-session endpoint.
+ * - A `webserver/index-inject` subscriber contributes the signed-in identity
+ *   to the served document as a `globalThis.__DSH_KEYCLOAK_USER__` row plus a
+ *   self-contained greeting chip ("Welcome, <displayName>") with a Sign out
+ *   link; launch-token peers receive no rows.
  *
  * The launch-token provider is untouched: its printed URL still signs a browser
  * in, and requests carrying a `token` query never see the redirect.
@@ -65,6 +69,71 @@ const LOGOUT_PATH = '/auth/keycloak/logout'
 const CALLBACK_SUFFIX = '/auth/keycloak/callback'
 const DOCUMENT_PATHS = new Set(['/', '/index.html'])
 const BASE64URL_PATTERN = /^[A-Za-z0-9_-]*$/u
+const GREETING_GLOBAL_NAME = '__DSH_KEYCLOAK_USER__'
+
+/**
+ * Greeting chip stylesheet, rendered as a head `style` row. The container
+ * itself ignores pointer events so the chip never blocks GUI clicks outside
+ * its own bounds.
+ */
+const GREETING_STYLE = `
+#dsh-keycloak-greeting{position:fixed;top:10px;right:12px;z-index:2147483000;font:12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none}
+#dsh-keycloak-greeting .dsh-kc-chip{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border-radius:999px;background:rgba(17,24,39,.82);border:1px solid rgba(255,255,255,.09);box-shadow:0 2px 10px rgba(0,0,0,.28);backdrop-filter:blur(6px);color:#e5e7eb}
+#dsh-keycloak-greeting .dsh-kc-avatar{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;background:linear-gradient(135deg,#6DB9FB,#3650DE)}
+#dsh-keycloak-greeting .dsh-kc-label{white-space:nowrap}
+#dsh-keycloak-greeting .dsh-kc-signout{color:#8ab4f8;text-decoration:none;margin-left:2px;white-space:nowrap}
+#dsh-keycloak-greeting .dsh-kc-signout:hover{text-decoration:underline}
+`.trim()
+
+/**
+ * Greeting chip script, rendered as a body row after the global row sets
+ * {@link GREETING_GLOBAL_NAME}. Every user-controlled string flows through
+ * `textContent`, so realm-controlled claims cannot inject markup, and the
+ * text contains no `</script` sequence.
+ */
+const GREETING_SCRIPT = `
+(function () {
+  'use strict'
+  var user = globalThis.${GREETING_GLOBAL_NAME}
+  if (user === null || typeof user !== 'object') return
+  var display = typeof user.displayName === 'string' && user.displayName !== '' ? user.displayName
+    : typeof user.username === 'string' && user.username !== '' ? user.username : ''
+  if (display === '') return
+  var mount = function () {
+    if (document.getElementById('dsh-keycloak-greeting') !== null) return
+    var host = document.createElement('div')
+    host.id = 'dsh-keycloak-greeting'
+    var chip = document.createElement('div')
+    chip.className = 'dsh-kc-chip'
+    var avatar = document.createElement('span')
+    avatar.className = 'dsh-kc-avatar'
+    var parts = display.split(/\\s+/).filter(Boolean)
+    var initials = (parts[0] !== undefined ? parts[0].charAt(0) : '') + (parts[1] !== undefined ? parts[1].charAt(0) : '')
+    avatar.textContent = initials.toUpperCase()
+    var label = document.createElement('span')
+    label.className = 'dsh-kc-label'
+    label.textContent = 'Welcome, ' + display
+    var signOut = document.createElement('a')
+    signOut.className = 'dsh-kc-signout'
+    signOut.href = '/auth/keycloak/logout'
+    signOut.textContent = 'Sign out'
+    chip.append(avatar, label, signOut)
+    host.append(chip)
+    document.body.append(host)
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount)
+  else mount()
+})()
+`.trim()
+
+/** Display name for the greeting: given name, else the first word of the full name, else the username. */
+function displayNameOf(session) {
+  const given = typeof session.givenName === 'string' ? session.givenName.trim() : ''
+  if (given !== '') return given
+  const full = typeof session.name === 'string' ? session.name.trim() : ''
+  if (full !== '') return full.split(/\s+/)[0]
+  return typeof session.username === 'string' ? session.username : ''
+}
 
 function isRecord(value) {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -288,6 +357,8 @@ export async function apply(ctx, config) {
   const secret = await initializeSecret(ctx.credentials)
   const oidc = createOidc(issuer)
   const sessions = new Map()
+  /** Reverse index, Peer id to session entry, so the index-inject emit can resolve a page Peer. */
+  const peerSessions = new Map()
   const pending = new Map()
 
   /** The confidential client secret: stored credential first, environment second. */
@@ -311,6 +382,7 @@ export async function apply(ctx, config) {
     for (const [sid, entry] of sessions) {
       if (entry.expiresAt + HOUR_MILLISECONDS < now) {
         sessions.delete(sid)
+        peerSessions.delete(entry.peer.id)
         void entry.peer.dispose().catch((error) => {
           ctx.logger.warn('keycloak-auth: session Peer release failed', error)
         })
@@ -376,9 +448,11 @@ export async function apply(ctx, config) {
       let entry = sessions.get(session.sid)
       if (entry === undefined || entry.peer.signal.aborted) {
         if (sessions.size >= SESSION_SWEEP_THRESHOLD) sweepSessions(Date.now())
+        if (entry !== undefined) peerSessions.delete(entry.peer.id)
         const peer = ctx.connection.createPeer({ principal: { kind: 'owner' } })
-        entry = { peer, expiresAt: session.exp }
+        entry = { peer, expiresAt: session.exp, session }
         sessions.set(session.sid, entry)
+        peerSessions.set(peer.id, entry)
       }
       return entry.peer
     },
@@ -403,6 +477,27 @@ export async function apply(ctx, config) {
         response.end()
       } catch {
         await next()
+      }
+    })
+
+    // Contribute the signed-in identity to the served document: the greeting
+    // chip renders only for a Peer this provider admitted, never for a
+    // launch-token Peer.
+    webCtx.on('webserver/index-inject', (table, peer) => {
+      try {
+        const entry = peerSessions.get(peer.id)
+        if (entry === undefined) return
+        table.push({ kind: 'global', name: GREETING_GLOBAL_NAME, value: {
+          username: typeof entry.session.username === 'string' ? entry.session.username : '',
+          displayName: displayNameOf(entry.session),
+          name: typeof entry.session.name === 'string' ? entry.session.name : '',
+          roles: Array.isArray(entry.session.roles) ? entry.session.roles : [],
+          expiresAt: entry.session.exp,
+        } })
+        table.push({ kind: 'style', text: GREETING_STYLE })
+        table.push({ kind: 'script', placement: 'body', text: GREETING_SCRIPT })
+      } catch (error) {
+        ctx.logger.warn('keycloak-auth: greeting injection failed', error)
       }
     })
 
@@ -515,6 +610,7 @@ export async function apply(ctx, config) {
             sub: typeof idClaims.sub === 'string' ? idClaims.sub : '',
             username: typeof idClaims.preferred_username === 'string' ? idClaims.preferred_username : '',
             name: typeof idClaims.name === 'string' ? idClaims.name : '',
+            givenName: typeof idClaims.given_name === 'string' ? idClaims.given_name : '',
             roles: [...roles].slice(0, 32),
             iat: issuedAt,
             exp: expiresAt,
