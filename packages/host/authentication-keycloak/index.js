@@ -20,7 +20,7 @@
  *   end-session endpoint.
  * - A `webserver/index-inject` subscriber contributes the signed-in identity
  *   to the served document as a `globalThis.__DSH_KEYCLOAK_USER__` row plus a
- *   self-contained greeting chip ("Welcome, <displayName>") with a Sign out
+ *   self-contained identity row (avatar and <displayName>) with a Sign out
  *   link; launch-token peers receive no rows.
  *
  * The launch-token provider is untouched: its printed URL still signs a browser
@@ -87,6 +87,7 @@ body[data-ds-dark-theme] #dsh-keycloak-greeting{color:#e5e7eb}
 body[data-ds-dark-theme] #dsh-keycloak-greeting .dsh-kc-chip:hover,body[data-ds-dark-theme] #dsh-keycloak-greeting .dsh-kc-chip[aria-expanded="true"]{background:rgba(255,255,255,.08)}
 #dsh-keycloak-greeting .dsh-kc-chip:focus-visible,#dsh-keycloak-greeting .dsh-kc-signout:focus-visible{outline:2px solid #3650DE;outline-offset:-2px}
 #dsh-keycloak-greeting .dsh-kc-avatar{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;background:linear-gradient(135deg,#6DB9FB,#3650DE)}
+#dsh-keycloak-greeting .dsh-kc-chevron{flex:none;width:6px;height:6px;margin-left:2px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:translateY(2px) rotate(-45deg);opacity:.6}
 #dsh-keycloak-greeting .dsh-kc-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #dsh-keycloak-greeting .dsh-kc-menu{pointer-events:auto;min-width:140px;margin:0 0 4px;padding:4px;border-radius:10px;background:#fff;border:1px solid rgba(15,23,42,.10);box-shadow:0 4px 16px rgba(15,23,42,.14)}
 #dsh-keycloak-greeting .dsh-kc-menu[hidden]{display:none}
@@ -126,7 +127,7 @@ const GREETING_SCRIPT = `
     avatar.textContent = initials.toUpperCase()
     var label = document.createElement('span')
     label.className = 'dsh-kc-label'
-    label.textContent = 'Welcome, ' + display
+    label.textContent = display
     var menu = document.createElement('div')
     menu.className = 'dsh-kc-menu'
     menu.setAttribute('role', 'menu')
@@ -153,7 +154,10 @@ const GREETING_SCRIPT = `
       setOpen(false)
       chip.focus()
     })
-    chip.append(avatar, label)
+    var chevron = document.createElement('span')
+    chevron.className = 'dsh-kc-chevron'
+    chevron.setAttribute('aria-hidden', 'true')
+    chip.append(avatar, label, chevron)
     host.append(menu, chip)
     document.body.append(host)
   }
