@@ -1,10 +1,10 @@
 - button "New session"
 - button "Collapse sidebar"
-- button "New session": New Session
 - navigation "Global panels":
+  - button "New session": New
   - button "Plugins"
-  - button "Automation tasks"
-  - button "Unpin Automation tasks from sidebar"
+  - button "Autonomous"
+  - button "Unpin Autonomous from sidebar"
   - button "More"
 - text: Workspaces
 - button "Search sessions"

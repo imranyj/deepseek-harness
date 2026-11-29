@@ -35,8 +35,8 @@ it('keeps each opted-in package in its own iframe across rebuilds until the pack
   const tripwire = watchConsole(page)
   onTestFailed(() => saveFailureShot(page, 'client-isolation'))
   await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-  await page.getByRole('button', { name: 'Automation tasks', exact: true }).click({ timeout: 60_000 })
-  await page.getByRole('heading', { name: 'Automation tasks', exact: true }).waitFor()
+  await page.getByRole('button', { name: 'Autonomous', exact: true }).click({ timeout: 60_000 })
+  await page.getByRole('heading', { name: 'Autonomous', exact: true }).waitFor()
 
   const frame = (id: string) => page.locator(`iframe[data-realm="${id}"]`)
   const frameRoot = (id: string) => frame(id).contentFrame().locator('html')

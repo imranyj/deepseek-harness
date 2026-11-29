@@ -85,7 +85,7 @@ it('keeps connector labels usable during a cold icon request and omits skeletons
         const coldRequests = requests
         expect(coldRequests).toBe(1)
         const originalImage = await feishu.locator('img').elementHandle()
-        await navigation.getByRole('button', { name: '自动化任务', exact: true }).click()
+        await navigation.getByRole('button', { name: 'Autonomous', exact: true }).click()
         await panel.waitFor({ state: 'detached' })
         expect(await originalImage?.evaluate((image: HTMLImageElement) => image.isConnected)).toBe(false)
         // A cached ref may remove a committed skeleton before paint; count only visible animation-frame samples.
