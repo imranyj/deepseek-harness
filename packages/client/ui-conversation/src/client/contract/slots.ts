@@ -270,12 +270,13 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
     }
     /**
      * The header's far-right corner, past the utilities' edge and into the
-     * header's own padding, for one control. The corner is laid out only while
-     * its occupant renders something; an occupant with nothing to show renders
+     * header's own padding. Occupants render left to right in ascending `order`
+     * (ties keep registration order). The corner is laid out only while an
+     * occupant renders something; occupants with nothing to show render
      * nothing, and the utilities take the header's edge.
      */
     'conversation.session.header.corner': {
-      kind: 'single'
+      kind: 'list'
       scope: 'session'
       owner: ConversationHeaderCornerOwnerProps
     }

@@ -46,6 +46,7 @@ async function boot() {
     useContextMenu: contextMenuHook((target, point) => { rt.ctx.contextMenus.open(target, point) }),
   } })
   rt.ctx.provide('configForms', { developerTools: { enabled: createSnapshotStore(true) } } as never)
+  rt.ctx.provide('theme', { getTheme: () => ({ active: { colorScheme: 'light' } }), setTheme: vi.fn() } as never)
   rt.ctx.provide('layout', { openRightbar: vi.fn(), closeRightbar: vi.fn(), panelInfo: rt.panelInfo } as never)
   rt.ctx.provide('shortcuts', { register: () => () => {}, catalog: { getSnapshot: () => SHORTCUT_CATALOG, subscribe: () => () => {} } } as never)
   const locale = new LocaleRuntime(rt.ctx)
@@ -53,7 +54,7 @@ async function boot() {
   rt.slots.installLocale(locale)
   await rt.declare({
     rightbar: { kind: 'single', scope: 'root' },
-    'conversation.session.header.corner': { kind: 'single', scope: 'session' },
+    'conversation.session.header.corner': { kind: 'list', scope: 'session' },
   })
   await rt.sessions.add({ id: SESSION })
   await rt.sessions.retainFor(rt.ctx, SESSION, { source: 'mainView', facets: { conversation: true } }).ready
