@@ -17453,6 +17453,12 @@ importers:
         specifier: workspace:*
         version: link:../../typert/protocol
 
+  packages/host/authentication-keycloak:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+
   packages/host/authentication-token:
     dependencies:
       '@deepseek-ai/dsh-brand':

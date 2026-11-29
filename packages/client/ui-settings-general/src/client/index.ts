@@ -30,6 +30,7 @@ import type { ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client
 import { compareGroupOrder } from './group-order.ts'
 import { createSettingsShellStore } from './shell-store.ts'
 import { SettingsRoot } from './SettingsRoot.tsx'
+import { SettingsListRow } from './SettingsListRow.tsx'
 import { DesktopUpdateBadge } from './DesktopUpdateIndicator.tsx'
 import type { DesktopUpdateBridge } from '../types.ts'
 import { DesktopChannelSource, type DesktopChannelSnapshot } from './desktop-channel-source.ts'
@@ -287,7 +288,13 @@ export function apply(ctx: ClientContext): void {
         },
         inject: shellInjected,
       }, SettingsRoot)
-      return () => { disposeCommand(); disposeSlot() }
+      const disposeListRow = ctx.slots.register({
+        name: 'sidebar.panellist.settings',
+        locale: NS,
+        store: shellStore,
+        inject: () => ({ hooks: { shortcuts: ctx.shortcuts.catalog } }),
+      }, SettingsListRow)
+      return () => { disposeCommand(); disposeSlot(); disposeListRow() }
     }))
 
   ctx.slots.inject('settings.trigger', () =>
