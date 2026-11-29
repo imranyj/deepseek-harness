@@ -3,30 +3,24 @@
  * panel in the Chat View's aside. The panel draws the titles of custom
  * environment/context sections registered in `conversation.session.panel.section`
  * alongside live activity sections rendered uniformly from the
- * `sessionPanelActivities` service, lays out marked rows, offers the fold control
- * and row hover details Factories, and ships the Environment section with the
- * working folder row.
+ * `sessionPanelActivities` service, lays out marked rows, and offers the fold
+ * control and row hover details Factories. It ships no sections of its own; an
+ * empty roster renders nothing.
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
 import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
 import type {} from '@deepseek-ai/dsh-client-connection/client'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import { SessionPanelActivityHub, type SessionPanelActivities } from './activities.ts'
-import { EnvironmentSection } from './EnvironmentSection.tsx'
 import { islandSource } from './island.ts'
 import { PanelDetails } from './PanelDetails.tsx'
 import { PanelFold } from './PanelFold.tsx'
-import { ProjectRow } from './ProjectRow.tsx'
 import { SessionPanel } from './SessionPanel.tsx'
 import { SessionPanelToggle } from './SessionPanelToggle.tsx'
-import { ENVIRONMENT_SECTION_ID, sectionSource } from './sections.ts'
-import type {
-  ProjectRowInjected, SessionPanelInjected, SessionPanelToggleInjected,
-} from './slots.ts'
+import { sectionSource } from './sections.ts'
+import type { SessionPanelInjected, SessionPanelToggleInjected } from './slots.ts'
 import { SessionPanelState } from './visibility.ts'
 import { de, en, es, fr, ja, NS, pt, ru, zh, type SessionPanelKey } from './locales.ts'
 
@@ -64,12 +58,11 @@ export const inject = ['slots', 'locale', 'remote', 'uiResponsive']
 /**
  * Client plugin body: register the dictionaries, provide `sessionPanelActivities`,
  * and register the fold control and row details Factories, the header toggle,
- * the panel, and the Environment section with its project row.
+ * and the panel. Its slot sections come from other plugins' registrations.
  * @param ctx - client root context.
  */
 export function apply(ctx: ClientContext): void {
   ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'ui-session-panel: dictionaries')
-  const t = ctx.locale.bind(NS)
   const state = new SessionPanelState()
   ctx.effect(() => () => { state.dispose() }, 'ui-session-panel: overlay follower and dock probes')
   const activities = new SessionPanelActivityHub()
@@ -80,10 +73,6 @@ export function apply(ctx: ClientContext): void {
     void disposeActivities()
     activities.dispose()
   }, 'ui-session-panel: session activities')
-  const host: ObservableSnapshot<RemoteHostFacts> = {
-    getSnapshot: () => ctx.remote.$host,
-    subscribe: listener => ctx.on('connection/reset', listener),
-  }
 
   ctx.slots.registerFactory({ name: 'conversation.session.panel.fold', scope: 'root' }, PanelFold)
   ctx.slots.registerFactory({ name: 'conversation.session.panel.details', scope: 'root' }, PanelDetails)
@@ -123,22 +112,4 @@ export function apply(ctx: ClientContext): void {
       moveSection: (id, target, placement) => { sections.move(id, target, placement) },
     }),
   }, SessionPanel))
-
-  ctx.slots.inject('conversation.session.panel.section', () => ctx.slots.register({
-    name: 'conversation.session.panel.section',
-    id: ENVIRONMENT_SECTION_ID,
-    order: 0,
-    label: () => t('section.environment'),
-    children: {
-      'conversation.session.panel.environment.row': { kind: 'list', scope: 'session' },
-    },
-  }, EnvironmentSection))
-
-  ctx.slots.inject('conversation.session.panel.environment.row', () => ctx.slots.register({
-    name: 'conversation.session.panel.environment.row',
-    id: 'project',
-    order: 0,
-    locale: NS,
-    inject: (): ProjectRowInjected => ({ hooks: { host } }),
-  }, ProjectRow))
 }

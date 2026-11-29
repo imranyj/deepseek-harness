@@ -1,6 +1,6 @@
 /**
  * ui-session-panel plugin halves: the browser entry's dictionaries, fold
- * control Factory, header toggle, panel, Environment section, and project row
+ * control Factory, header toggle, and panel
  * against the real SlotRegistry, the inject faces those entries receive, the
  * unified section roster projection, the `sessionPanelActivities` service and both
  * the panel activity lists and Session island it derives, fiber teardown
@@ -19,7 +19,7 @@ import {
   type SessionPanelActivity, type SessionPanelActivityItem, type SessionPanelActivityItemStatus,
 } from '../src/client/activities.ts'
 import { islandSource } from '../src/client/island.ts'
-import type { ProjectRowInjected, SessionPanelInjected, SessionPanelToggleInjected } from '../src/client/slots.ts'
+import type { SessionPanelInjected, SessionPanelToggleInjected } from '../src/client/slots.ts'
 import { apply as applyNode } from '../src/index.ts'
 
 const SID = 'session-1' as SessionId
@@ -108,7 +108,7 @@ describe('ui-session-panel browser half', () => {
     expect(inject).toEqual(['slots', 'locale', 'remote', 'uiResponsive'])
   })
 
-  it('registers the fold control and row details Factories, the toggle first among the header utilities, the panel in the Chat aside, the Environment section, and the project row', async () => {
+  it('registers the fold control and row details Factories, the toggle first among the header utilities, and the panel in the Chat aside', async () => {
     const { ctx } = await bench()
     expect(ctx.slots.snapshot('factory:conversation.session.panel.fold')).toHaveLength(1)
     expect(ctx.slots.snapshot('factory:conversation.session.panel.details')).toHaveLength(1)
@@ -118,9 +118,10 @@ describe('ui-session-panel browser half', () => {
     ctx.slots.inject('conversation.session.panel.activity.icon', iconRegistered)
     expect(iconRegistered).toHaveBeenCalledOnce()
     expect(ctx.slots.entries('conversation.chat.aside')).toHaveLength(1)
-    const section = ctx.slots.entries('conversation.session.panel.section').find(entry => entry.options.id === 'environment')
-    expect(section?.options.order).toBe(0)
-    expect(ctx.slots.entries('conversation.session.panel.environment.row').map(entry => entry.options.id)).toEqual(['project'])
+    // No built-in Environment section or project row: the panel draws only
+    // sections other plugins register.
+    expect(ctx.slots.entries('conversation.session.panel.section')).toHaveLength(0)
+    expect(ctx.slots.entries('conversation.session.panel.environment.row')).toHaveLength(0)
   })
 
   it('hands the toggle the room to dock the panel tracks, and both the shared visibility', async () => {
@@ -150,41 +151,40 @@ describe('ui-session-panel browser half', () => {
     const panel = faceOf(ctx, 'conversation.chat.aside', undefined) as SessionPanelInjected
     const roster = panel.hooks.sections
     const first = roster.getSnapshot()
-    expect(first).toEqual([{ id: 'environment', label: '环境', kind: 'slot' }])
+    expect(first).toEqual([])
     expect(roster.getSnapshot()).toBe(first)
     const listener = vi.fn()
     const off = roster.subscribe(listener)
+    // The locale switch re-derives labels, so the projection re-emits even empty.
     ctx.locale.setLocale('en')
     expect(listener).toHaveBeenCalled()
-    expect(roster.getSnapshot()).toEqual([{ id: 'environment', label: 'Environment', kind: 'slot' }])
+    expect(roster.getSnapshot()).toEqual([])
 
     const jobs = activityFixture('jobs', { order: 300, title: () => ctx.locale.getSnapshot().active === 'en' ? 'Jobs' : '后台任务' })
     const disposeJobs = ctx.sessionPanelActivities.register(jobs.activity)
     expect(roster.getSnapshot()).toEqual([
-      { id: 'environment', label: 'Environment', kind: 'slot' },
       { id: 'jobs', label: 'Jobs', kind: 'activity' },
     ])
 
     const error = vi.spyOn(console, 'error').mockImplementation(() => {})
     const dispose = ctx.slots.register({ name: 'conversation.session.panel.section', id: 'untitled', order: 5 }, () => null)
     expect(roster.getSnapshot()).toEqual([
-      { id: 'environment', label: 'Environment', kind: 'slot' },
       { id: 'jobs', label: 'Jobs', kind: 'activity' },
     ])
     roster.getSnapshot()
     expect(error).toHaveBeenCalledTimes(1)
     ctx.locale.setLocale('zh')
     expect(roster.getSnapshot()).toEqual([
-      { id: 'environment', label: '环境', kind: 'slot' },
       { id: 'jobs', label: '后台任务', kind: 'activity' },
     ])
     expect(error).toHaveBeenCalledTimes(1)
     dispose()
     disposeJobs()
     off()
+    expect(roster.getSnapshot()).toEqual([])
   })
 
-  it('moves custom and activity sections together, keeping Environment first', async () => {
+  it('moves custom and activity sections together', async () => {
     const { ctx } = await bench()
     const panel = faceOf(ctx, 'conversation.chat.aside', undefined) as SessionPanelInjected
     const ids = (): string[] => panel.hooks.sections.getSnapshot().map(section => section.id)
@@ -193,11 +193,12 @@ describe('ui-session-panel browser half', () => {
       ctx.sessionPanelActivities.register(activityFixture('subagents', { order: 200 }).activity),
       ctx.sessionPanelActivities.register(activityFixture('jobs', { order: 300 }).activity),
     ]
-    expect(ids()).toEqual(['environment', 'change-requests', 'subagents', 'jobs'])
+    expect(ids()).toEqual(['change-requests', 'subagents', 'jobs'])
     panel.moveSection('jobs', 'change-requests', 'before')
-    expect(ids()).toEqual(['environment', 'jobs', 'change-requests', 'subagents'])
+    expect(ids()).toEqual(['jobs', 'change-requests', 'subagents'])
+    // Moving an id no section has is a no-op.
     panel.moveSection('environment', 'subagents', 'after')
-    expect(ids()).toEqual(['environment', 'jobs', 'change-requests', 'subagents'])
+    expect(ids()).toEqual(['jobs', 'change-requests', 'subagents'])
     for (const dispose of disposers) dispose()
   })
 
@@ -588,17 +589,6 @@ describe('ui-session-panel browser half', () => {
     const lateRelease = toggle.watchIsland(SID)
     expect(jobs.activity.observe).toHaveBeenCalledTimes(1)
     lateRelease()
-  })
-
-  it('gives the project row the Host facts and follows connection resets', async () => {
-    const { ctx, host } = await bench()
-    const row = faceOf(ctx, 'conversation.session.panel.environment.row', 'project') as ProjectRowInjected
-    expect(row.hooks.host.getSnapshot()).toBe(host)
-    const listener = vi.fn()
-    const off = row.hooks.host.subscribe(listener)
-    ctx.emit('connection/reset' as never)
-    expect(listener).toHaveBeenCalledTimes(1)
-    off()
   })
 
   it('updates observed items when an item icon changes', async () => {
