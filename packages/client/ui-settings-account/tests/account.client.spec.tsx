@@ -150,26 +150,20 @@ it.each([en, zh].flatMap(copy => ([false, true, 'unknown'] as const).map(running
   expect(screen.queryByRole('menu')).toBeNull()
 })
 
-it.each([en, zh])('offers contact and sign-in from the signed-out account menu', async (copy) => {
+it.each([en, zh])('renders no account trigger while signed out', async (copy) => {
   const operations = operationsOf({ status: 'signed-out', attempt: null })
   const { AccountMenu } = await import('../src/client/AccountMenu.tsx')
   render(<AccountMenu {...({} as GlobalStandardProps)} {...operations} settingsOpen={false}
     useAccount={selector => selector(operations.hooks.account.getSnapshot())}
     useTheme={selector => selector(themeOf('light'))} wide openOnboarding={() => {}} openSettings={() => {}}
     t={key => key in copy ? copy[key as AccountKey] : key} />)
-  const trigger = screen.getByRole('button', { name: copy.menu })
-  expect(trigger.textContent).toBe(copy.more)
-  expect(trigger.querySelector('svg')).not.toBeNull()
-  fireEvent.click(trigger)
-  expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual([copy.contactUs, copy.signIn])
-  await expect(`${screen.getByRole('menu').textContent}\n`).toMatchFileSnapshot(`./expected/menu-signed-out-${copy === en ? 'en' : 'zh'}.txt`)
-  fireEvent.click(screen.getByRole('menuitem', { name: copy.contactUs }))
-  expect(operations.contactUs).toHaveBeenCalledOnce()
+  expect(screen.queryByRole('button', { name: copy.menu })).toBeNull()
+  expect(screen.queryByText(copy.more)).toBeNull()
 })
 
 it.each([true, false])('keeps the account inset local through sign-in changes with wide=%s', async (wide) => {
   const { AccountMenu } = await import('../src/client/AccountMenu.tsx')
-  let operations = operationsOf({ status: 'signed-out', attempt: null })
+  let operations = operationsOf({ status: 'credential-stored', attempt: null })
   const props: AccountMenuProps = {
     ...({} as GlobalStandardProps), ...operations, wide, settingsOpen: false,
     useAccount: selector => selector(operations.hooks.account.getSnapshot()),
@@ -180,15 +174,15 @@ it.each([true, false])('keeps the account inset local through sign-in changes wi
   const root = view.container.firstElementChild
   const trigger = screen.getByRole('button', { name: en.menu })
   trigger.focus()
-  expect(root?.getAttribute('data-inset')).toBe('false')
-  operations = operationsOf({ status: 'credential-stored', attempt: null })
-  view.rerender(<AccountMenu {...props} />)
   expect(root?.getAttribute('data-inset')).toBe(String(wide))
-  expect(screen.getByRole('button', { name: en.menu })).toBe(trigger)
-  expect(document.activeElement).toBe(trigger)
   operations = operationsOf({ status: 'signed-out', attempt: null })
   view.rerender(<AccountMenu {...props} />)
   expect(root?.getAttribute('data-inset')).toBe('false')
+  expect(screen.queryByRole('button', { name: en.menu })).toBeNull()
+  operations = operationsOf({ status: 'credential-stored', attempt: null })
+  view.rerender(<AccountMenu {...props} />)
+  expect(root?.getAttribute('data-inset')).toBe(String(wide))
+  expect(screen.getByRole('button', { name: en.menu })).toBeTruthy()
 })
 
 it('reports a failed start in the login dialog, not as a sidebar alert', async () => {
@@ -207,8 +201,8 @@ it('reports a failed start in the login dialog, not as a sidebar alert', async (
     useAccount={selector => selector(snapshot)} useTheme={selector => selector(themeOf('light'))}
     wide openOnboarding={() => {}} openSettings={() => {}}
     t={key => key in en ? en[key as AccountKey] : key} />)
-  fireEvent.click(screen.getByRole('button', { name: en.menu }))
-  await act(async () => { fireEvent.click(screen.getByRole('menuitem', { name: en.signIn })) })
+  // The signed-out launcher renders no menu, so the start runs as its other callers run it.
+  await act(async () => { await start().catch(() => undefined) })
   expect(start).toHaveBeenCalledOnce()
   expect(screen.queryByRole('alert')).toBeNull()
   view.rerender(<AccountMenu {...({} as GlobalStandardProps)} {...operations} settingsOpen={false}

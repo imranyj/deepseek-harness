@@ -67,7 +67,7 @@ export function AccountMenu({
   return <div className={css.root} data-inset={signedIn && wide}>
     {signInNotice > 0 && <Toast key={signInNotice} text={t('modelSignInRequired')} onDone={dismissSignInNotice} />}
     {expiryNotice && <Toast text={t('sessionExpired')} onDone={dismissExpiryNotice} />}
-    <Menu open={open} side="top" portal autoFocus className={css.anchor} listClassName={signedIn ? undefined : css.signedOutMenu}
+    {signedIn && <Menu open={open} side="top" portal autoFocus className={css.anchor}
       anchor={<button ref={trigger} type="button" className={css.trigger} data-collapsed={!wide} data-signed-out={!signedIn} aria-label={t('menu')}
         aria-haspopup="menu" aria-expanded={open} onClick={() => { setOpen(value => !value) }}>
         {signedIn
@@ -83,7 +83,7 @@ export function AccountMenu({
           : [{ id: 'signin', label: t('signIn'), icon: <IconUserOutlineRegular size={14} /> }]),
       ]}
       onClose={closeMenu}
-      onSelect={selectMenuItem} />
+      onSelect={selectMenuItem} />}
     {account.loginVisible && !account.onboarding && <SignInDialog account={account} colorScheme={colorScheme}
       start={start} cancel={cancel} t={t}
       close={closeSignIn} useApiKey={signInWithApiKey} />}
