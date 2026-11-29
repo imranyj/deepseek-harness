@@ -78,7 +78,7 @@ export interface HeroShellProps {
   t: HeroTranslate
   /** Authorized renderer for the hero brand-mark and headline slots. */
   renderSlot: ConversationContentProps['renderSlot']
-  /** Text shown instead of the default headline, brand line, and tagline. */
+  /** Text shown instead of the default headline and brand line. */
   headline?: string | undefined
   /**
    * True for the standalone, non-embedded home, whose default headline text passes through the headline slot while
@@ -117,7 +117,6 @@ export function HeroShell({ t, renderSlot, headline, standalone = false, childre
             {title}
             {headline === undefined && <span className={css.brandLine}>{t('hero.brandLine')}</span>}
           </span>
-          {headline === undefined && <span className={css.tagline}>{t('hero.tagline')}</span>}
         </div>
         <div className={css.body}>
           {/* The composer remains mounted outside this component. */}

@@ -23,13 +23,13 @@
   overflow: visible;
 }
 
-/* AI Ops hero: mark above the title, brand-line pill below it, then the
-   tagline — all centered; the workspace row and input card follow in .body. */
+/* AI Ops hero: mark above the title with the brand-line pill below it,
+   all centered; the workspace row and input card follow in .body. */
 .headline {
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* Mark above the title block, tagline below it. */
+  /* Mark above the title block. */
   gap: 14px;
   min-width: 0;
 }
@@ -57,28 +57,16 @@
   text-align: center;
 }
 
-/* Brand-line pill: the deployment's product line under the title. Ink and
-   fill read on both palettes via the shared business-state tokens. */
+/* Brand line: the deployment's product line under the title, set in the
+   primary label ink without a fill. */
 .brandLine {
-  padding: 3px 12px;
-  border-radius: 999px;
-  corner-shape: round;
-  background: var(--dsw-alias-state-business-tertiary);
-  color: var(--dsw-alias-state-business-primary);
+  color: var(--dsw-alias-label-primary);
   font-size: 12px;
   line-height: 18px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
-}
-
-.tagline {
-  font-size: 15px;
-  line-height: 22px;
-  font-weight: 400;
-  color: var(--dsw-alias-label-secondary);
-  text-align: center;
 }
 
 /* Workspace row sits 12px above the input card (figma y80 → y112). */
