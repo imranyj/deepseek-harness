@@ -62,6 +62,10 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
             </span>
           </button>
           <div
+            data-slot="sidebar.panellist.settings"
+            style="display: contents;"
+          />
+          <div
             data-slot="sidebar.session.action"
             style="display: contents;"
           />
@@ -191,6 +195,10 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
             </span>
           </button>
           <div
+            data-slot="sidebar.panellist.settings"
+            style="display: contents;"
+          />
+          <div
             data-slot="sidebar.session.action"
             style="display: contents;"
           />
@@ -312,6 +320,10 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
               />
             </span>
           </button>
+          <div
+            data-slot="sidebar.panellist.settings"
+            style="display: contents;"
+          />
           <div
             data-slot="sidebar.session.action"
             style="display: contents;"
@@ -442,6 +454,10 @@ exports[`sidebar shell snapshots > renders the expanded column (brand name, pane
             </span>
           </button>
           <div
+            data-slot="sidebar.panellist.settings"
+            style="display: contents;"
+          />
+          <div
             data-slot="sidebar.session.action"
             style="display: contents;"
           />
@@ -570,6 +586,10 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
               新建
             </span>
           </button>
+          <div
+            data-slot="sidebar.panellist.settings"
+            style="display: contents;"
+          />
           <div
             data-slot="sidebar.session.action"
             style="display: contents;"

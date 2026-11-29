@@ -63,6 +63,13 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
     /** Rows of the panel list's More menu; the sidebar shows More only while this list has registrations. */
     'sidebar.panellist.actions': { kind: 'list'; scope: 'root'; owner: SidebarPanelActionsOwnerProps }
     /**
+     * The Settings entry in the panel list, under the navigation entries and
+     * before More. Declared by this package's 'sidebar' entry (declaring is
+     * claiming); ui-settings registers the row. The sidebar passes only its
+     * column state — it holds no settings state.
+     */
+    'sidebar.panellist.settings': { kind: 'single'; scope: 'root'; owner: SidebarPanelListSettingsOwnerProps }
+    /**
      * The workspace/session browsing region: section header, search, the
      * grouped/flat session list, and every workspace dialog. Declared by this
      * package's 'sidebar' entry (declaring is claiming); ui-workspace
@@ -221,6 +228,12 @@ export interface SidebarFooterActionOwnerProps {
   wide: boolean
 }
 
+/** Owner share of the panel-list Settings entry. */
+export interface SidebarPanelListSettingsOwnerProps {
+  /** Whether the sidebar renders wide content (false = 56px rail). */
+  wide: boolean
+}
+
 /** Owner share of the New-session row's HOC layer. */
 export interface SidebarSessionActionOwnerProps {
   /** Whether the sidebar renders wide content (false = 56px rail). */
@@ -273,6 +286,7 @@ export type SidebarRootComponentProps =
     | 'sidebar.brand.name'
     | 'sidebar.toggle.badge'
     | 'sidebar.panellist.actions'
+    | 'sidebar.panellist.settings'
     | 'sidebar.workspaces'
     | 'sidebar.settings'
     | 'sidebar.footer.action'

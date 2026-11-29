@@ -369,6 +369,9 @@ export function SidebarRoot({
                     renderFactorySlot={renderFactorySlot}
                   />
                 ))}
+              {/* The Settings entry rides the panel list under the navigation
+                  entries; ui-settings owns the row and its open action. */}
+              {renderSlot('sidebar.panellist.settings', { wide })}
               {panels.length > 0 && hasEntryActions && (
                 <PanelMoreMenu
                   wide={wide}

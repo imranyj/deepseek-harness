@@ -185,8 +185,6 @@ export interface SettingsLauncherOwnerProps {
   wide: boolean
   /** Whether the settings dialog covers the sidebar; a launcher may treat a false-to-true edge as one Settings entry. */
   settingsOpen: boolean
-  /** Effective Settings key labels and accessible combination; omitted when unbound. */
-  settingsShortcut?: { readonly keys: readonly string[]; readonly aria?: string | undefined }
   /** @param sectionId - section to open; absent uses the shell's default section. */
   openSettings: (sectionId?: string) => void
   /** @param id - registered onboarding editor to open explicitly. */

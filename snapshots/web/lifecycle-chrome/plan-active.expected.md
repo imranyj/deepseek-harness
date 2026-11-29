@@ -5,6 +5,7 @@
   - button "Plugins"
   - button "Autonomous"
   - button "Unpin Autonomous from sidebar"
+  - button "Settings"
   - button "More"
 - text: Workspaces
 - button "Search sessions"

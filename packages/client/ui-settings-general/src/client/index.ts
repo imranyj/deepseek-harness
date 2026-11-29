@@ -1,7 +1,8 @@
 /**
  * Settings shell and ownerless-copy plugin, browser half: renders the
  * `sidebar.settings` occupant — panel chrome, section navigation, and the
- * onboarding stage — and registers everything on the Settings pages that
+ * onboarding stage — plus the panel-list Settings row, and registers
+ * everything on the Settings pages that
  * belongs to no single feature: the trigger/header chrome content,
  * local-document action, General section, `settings` dictionaries, and the
  * Host release change confirmation.
@@ -33,6 +34,7 @@ import type {
 import type { ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
 import { createSettingsShellStore } from './shell-store.ts'
 import { SettingsRoot } from './SettingsRoot.tsx'
+import { SettingsListRow } from './SettingsListRow.tsx'
 import { DesktopUpdateBadge } from './DesktopUpdateIndicator.tsx'
 import type { DesktopUpdateBridge } from '../types.ts'
 import { DesktopChannelSource } from './desktop-channel-source.ts'
@@ -246,7 +248,13 @@ export function apply(ctx: ClientContext): void {
         },
         inject: shellInjected,
       }, SettingsRoot)
-      return () => { disposeCommand(); disposeSlot() }
+      const disposeListRow = ctx.slots.register({
+        name: 'sidebar.panellist.settings',
+        locale: NS,
+        store: shellStore,
+        inject: () => ({ hooks: { shortcuts: ctx.shortcuts.catalog } }),
+      }, SettingsListRow)
+      return () => { disposeCommand(); disposeSlot(); disposeListRow() }
     }))
 
   ctx.slots.inject('settings.trigger', () =>

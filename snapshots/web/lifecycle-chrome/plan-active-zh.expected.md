@@ -5,6 +5,7 @@
   - button "插件"
   - button "Autonomous"
   - button "从侧边栏取消固定Autonomous"
+  - button "设置"
   - button "更多"
 - text: 工作区
 - button "搜索会话"

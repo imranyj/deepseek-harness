@@ -11,6 +11,7 @@ import type { SessionListState } from '@deepseek-ai/dsh-api-session-controller/c
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import type { SettingsRootComponentProps } from '../src/client/shell-contract.ts'
 import { SettingsRoot } from '../src/client/SettingsRoot.tsx'
+import { SettingsListRow } from '../src/client/SettingsListRow.tsx'
 import { en, zh } from '../src/client/locales.ts'
 import type { DesktopUpdateView } from '../src/types.ts'
 import { Modal } from '@deepseek-ai/dsh-client-ui-primitives'
@@ -550,17 +551,21 @@ it('shows the effective settings binding on focus and exposes it to assistive te
   expect(screen.getByRole('tooltip').getAttribute('aria-label')).toBe('Settings ⌘ ,')
 })
 
-it('passes current Settings key labels to the launcher and removes them when unbound', () => {
+it('renders the panel-list Settings row and opens the shell from it', () => {
+  const shell = createSettingsShellStore().create()
   const row: ShortcutCatalogEntry = { id: 'settings.open' as ShortcutCommandId, label: 'Open settings', aliases: [], keys: ['⌘', ','], aria: 'Meta+,', binding: { code: 'Comma', modifiers: ['meta'] }, modified: false, conflicts: [], issue: null }
-  const { renderSlot, setShortcuts } = mount({ shortcuts: [row] })
-  const launcher = () => renderSlot.mock.calls.filter(call => call[0] === 'settings.launcher').at(-1)?.[1]
-  expect(launcher()).toMatchObject({ settingsShortcut: { keys: ['⌘', ','], aria: 'Meta+,' } })
-
-  setShortcuts([{ ...row, keys: ['Ctrl', 'Shift', 'S'], aria: 'Control+Shift+S', binding: { code: 'KeyS', modifiers: ['control', 'shift'] }, modified: true }])
-  expect(launcher()).toMatchObject({ settingsShortcut: { keys: ['Ctrl', 'Shift', 'S'], aria: 'Control+Shift+S' } })
-
-  setShortcuts([{ ...row, keys: [], aria: undefined, binding: null, modified: true }])
-  expect(launcher()).not.toHaveProperty('settingsShortcut')
+  render(<SettingsListRow
+    {...({} as GlobalStandardProps)} wide
+    useStore={bindSnapshotSelector(shell)} actions={shell.actions}
+    useShortcuts={select => select([row])}
+    t={makeTranslate(en)} />)
+  const trigger = screen.getByRole('button', { name: 'Settings' })
+  expect(trigger.getAttribute('aria-keyshortcuts')).toBe('Meta+,')
+  expect(trigger.getAttribute('aria-expanded')).toBe('false')
+  expect(screen.getByText('Settings')).toBeTruthy()
+  act(() => { fireEvent.click(trigger) })
+  expect(shell.getSnapshot().open).toBe(true)
+  expect(trigger.getAttribute('aria-expanded')).toBe('true')
 })
 
 it('renders the notice row before the launcher row and opens the requested section', () => {

@@ -163,9 +163,8 @@ describe.skipIf(MODE === 'record')('web e2e: DeepSeek account sign-in in a plain
         + `requests=${platform.avatarRequests()}, notificationLists=${platform.notificationLists()}`)
     }
     await capture('Initial load')
-    await menu.click()
+    await page.getByRole('button', { name: 'Settings', exact: true }).click()
     expectedLists++
-    await page.getByRole('menuitem', { name: 'Settings', exact: true }).click()
     const settings = page.getByRole('dialog', { name: 'Settings', exact: true })
     const account = settings.getByRole('region', { name: 'Account', exact: true })
     await expect.poll(platform.avatarRequests).toBe(2)
@@ -175,9 +174,8 @@ describe.skipIf(MODE === 'record')('web e2e: DeepSeek account sign-in in a plain
     await capture('First Settings entry')
     await settings.getByRole('button', { name: 'Close', exact: true }).click()
     await settings.waitFor({ state: 'detached' })
-    await menu.click()
+    await page.getByRole('button', { name: 'Settings', exact: true }).click()
     expectedLists++
-    await page.getByRole('menuitem', { name: 'Settings', exact: true }).click()
     await expect.poll(() => menu.locator('img').count()).toBe(1)
     await expect.poll(() => account.locator('img').count()).toBe(1)
     for (const image of [menu.locator('img'), account.locator('img')]) {
@@ -188,9 +186,8 @@ describe.skipIf(MODE === 'record')('web e2e: DeepSeek account sign-in in a plain
     await capture('Second Settings entry')
     await settings.getByRole('button', { name: 'Close', exact: true }).click()
     await settings.waitFor({ state: 'detached' })
-    await menu.click()
+    await page.getByRole('button', { name: 'Settings', exact: true }).click()
     expectedLists++
-    await page.getByRole('menuitem', { name: 'Settings', exact: true }).click()
     await account.waitFor()
     expect(await menu.locator('img').count()).toBe(1)
     expect(await account.locator('img').count()).toBe(1)
@@ -204,9 +201,8 @@ describe.skipIf(MODE === 'record')('web e2e: DeepSeek account sign-in in a plain
     await capture('Rendered image failure')
     await settings.getByRole('button', { name: 'Close', exact: true }).click()
     await settings.waitFor({ state: 'detached' })
-    await menu.click()
+    await page.getByRole('button', { name: 'Settings', exact: true }).click()
     expectedLists++
-    await page.getByRole('menuitem', { name: 'Settings', exact: true }).click()
     await expect.poll(() => menu.locator('img').count()).toBe(1)
     await expect.poll(() => account.locator('img').count()).toBe(1)
     await capture('Settings entry after rendered failure')
