@@ -7,9 +7,9 @@ import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchCons
 import { revealNavigationDrawer, writeComposerDraft } from './support.ts'
 
 it.each([
-  { locale: 'en', panel: 'Automation tasks', create: 'New', menu: 'Choose a creation method', chat: 'Create in a session',
+  { locale: 'en', panel: 'Autonomous', create: 'New', menu: 'Choose a creation method', chat: 'Create in a session',
     prompt: 'Please create an automation task based on the requirements.' },
-  { locale: 'zh', panel: '自动化任务', create: '新建', menu: '选择创建方式', chat: '在会话中创建',
+  { locale: 'zh', panel: 'Autonomous', create: '新建', menu: '选择创建方式', chat: '在会话中创建',
     prompt: '请根据需求创建一个自动化任务。' },
 ])('prefills an unsent Schedule creation draft in $locale through both conversation entries', async (copy) => {
   const scaffold = await launchWebScaffold({ firstUse: true })
@@ -50,9 +50,9 @@ it.each([
 })
 
 it.each([
-  { locale: 'en', panel: 'Automation tasks', heading: 'Recommended', title: 'Daily brief',
+  { locale: 'en', panel: 'Autonomous', heading: 'Recommended', title: 'Daily brief',
     prompt: 'Create an automation task named "Daily brief": every weekday at 9:00, review the last 24 hours of changes in the current workspace and list what needs my follow-up and what to do first today; when the workspace is a code repository, also cover new commits, pull requests awaiting my review, and failing CI.' },
-  { locale: 'zh', panel: '自动化任务', heading: '推荐', title: '每日简报',
+  { locale: 'zh', panel: 'Autonomous', heading: '推荐', title: '每日简报',
     prompt: '创建一个名为「每日简报」的自动化任务：每个工作日 9:00 查看当前工作区过去 24 小时的变化，列出需要我跟进的事和今天先做的事；工作区是代码仓库时，也看新提交、待我评审的 PR 和失败的 CI。' },
 ])('prefills a recommended task request from the empty task page in $locale', async (copy) => {
   const scaffold = await launchWebScaffold({ firstUse: true })
@@ -101,7 +101,7 @@ async function recommendationColumns(recommendations: Locator): Promise<number> 
 }
 
 it.each([
-  { locale: 'en', panel: 'Automation tasks', title: 'Daily brief' },
+  { locale: 'en', panel: 'Autonomous', title: 'Daily brief' },
   { locale: 'de', panel: 'Automatisierungsaufgaben', title: 'Tagesüberblick' },
 ] as const)('shows every recommendation title and description in full on phone and desktop widths in $locale', async (copy) => {
   const scaffold = await launchWebScaffold({ firstUse: true })
@@ -163,7 +163,7 @@ it('opens stored timing fields immediately without selecting another repeat opti
     await page.addInitScript(() => { localStorage.setItem('dsh.locale', 'zh') })
     const tripwire = watchConsole(page)
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-    await page.getByRole('button', { name: '自动化任务', exact: true }).click()
+    await page.getByRole('button', { name: 'Autonomous', exact: true }).click()
     const manager = page.getByTestId('task-manager-page')
     await manager.getByRole('button', { name: '全部', exact: true }).click()
     for (const { task, repeat, field } of tasks) {
@@ -202,7 +202,7 @@ it.each(['2026-03-07T16:00:00.000Z', '2026-03-08T16:00:00.000Z'])(
       }, now)
       const tripwire = watchConsole(page)
       await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-      await page.getByRole('button', { name: '自动化任务', exact: true }).click()
+      await page.getByRole('button', { name: 'Autonomous', exact: true }).click()
       const manager = page.getByTestId('task-manager-page')
       await manager.getByRole('button', { name: '全部', exact: true }).click()
       await manager.getByRole('button', { name: task.title, exact: true }).click()
@@ -222,7 +222,7 @@ it.each(['2026-03-07T16:00:00.000Z', '2026-03-08T16:00:00.000Z'])(
       expect(updated.rrule).toContain('BYDAY=MO,FR')
 
       await page.reload({ waitUntil: 'load' })
-      await page.getByRole('button', { name: '自动化任务', exact: true }).click()
+      await page.getByRole('button', { name: 'Autonomous', exact: true }).click()
       await manager.getByRole('button', { name: '全部', exact: true }).click()
       await manager.getByRole('button', { name: task.title, exact: true }).click()
       await detail.getByRole('button', { name: '重复 每周', exact: true }).waitFor()
@@ -248,7 +248,7 @@ it('creates from a paused empty state, selects the task, and saves an inline edi
     await page.addInitScript(() => { localStorage.setItem('dsh.locale', 'zh') })
     const tripwire = watchConsole(page)
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-    await page.getByRole('button', { name: '自动化任务', exact: true }).click()
+    await page.getByRole('button', { name: 'Autonomous', exact: true }).click()
     const manager = page.getByTestId('task-manager-page')
     const createStyles = await manager.getByRole('group', { name: '创建', exact: true }).getByRole('button').evaluateAll(buttons => buttons.map((button) => {
       const style = getComputedStyle(button)
@@ -393,7 +393,7 @@ it('creates and edits Custom Cron through the built UI while retaining its expli
     await page.addInitScript(() => { localStorage.setItem('dsh.locale', 'zh') })
     const tripwire = watchConsole(page)
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-    await page.getByRole('button', { name: '自动化任务', exact: true }).click()
+    await page.getByRole('button', { name: 'Autonomous', exact: true }).click()
     const manager = page.getByTestId('task-manager-page')
     await manager.getByRole('button', { name: '选择创建方式', exact: true }).click()
     await page.getByRole('menuitem', { name: '手动创建', exact: true }).click()
