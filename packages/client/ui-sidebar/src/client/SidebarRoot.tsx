@@ -341,7 +341,7 @@ export function SidebarRoot({
               {canStartSession && (
                 <button
                   type="button"
-                  className={css.panelRow}
+                  className={clsx(css.panelRow, css.newRow)}
                   aria-label={t('session.new.label')}
                   aria-keyshortcuts={newShortcut?.aria}
                   data-modal-autofocus={drawer || undefined}
