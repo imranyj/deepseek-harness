@@ -253,6 +253,30 @@ await check('stub admit integrates: document middleware passes an authenticated 
   assert.equal(passed, true)
 })
 
+await check('index injection contributes greeting rows for a session Peer', async () => {
+  const peer = provider.authenticate(makeRequest({ headers: { host: HOST, cookie: sessionCookie } }))
+  const table = []
+  happy.requestListeners[1](table, peer)
+  assert.equal(table.length, 3)
+  assert.equal(table[0].kind, 'global')
+  assert.equal(table[0].name, '__DSH_KEYCLOAK_USER__')
+  assert.equal(table[0].value.username, 'alice')
+  assert.equal(table[0].value.displayName, 'Ally', 'given_name must win over the full-name fallback')
+  assert.ok(Array.isArray(table[0].value.roles))
+  assert.equal(table[0].value.roles.includes('dsh-user'), true)
+  assert.equal(table[1].kind, 'style')
+  assert.equal(table[2].kind, 'script')
+  assert.equal(table[2].placement, 'body')
+  assert.ok(!table[2].text.includes('</script'), 'script row must not close its element early')
+  assert.ok(table[1].text.includes('#dsh-keycloak-greeting'))
+})
+
+await check('index injection stays silent for a foreign Peer', async () => {
+  const table = []
+  happy.requestListeners[1](table, { id: 'peer-from-another-provider' })
+  assert.equal(table.length, 0)
+})
+
 await check('logout clears the cookie and redirects to the realm end-session endpoint', async () => {
   const response = makeResponse()
   await logoutRoute.handler(makeRequest({ url: LOGOUT_PATH, headers: { host: HOST, cookie: sessionCookie } }), response)

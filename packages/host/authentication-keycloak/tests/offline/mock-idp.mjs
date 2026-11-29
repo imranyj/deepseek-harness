@@ -72,6 +72,7 @@ export function startMockIdp({ expectedClientId, expectedClientSecret, expectedR
           nonce: entry.nonce,
           preferred_username: 'alice',
           name: 'Alice Example',
+          given_name: 'Ally',
           exp: now + 300,
           iat: now,
         })
