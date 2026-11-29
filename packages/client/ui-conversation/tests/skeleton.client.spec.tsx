@@ -432,12 +432,12 @@ function mount(
 }
 
 describe('Hero chrome', () => {
-  it('renders the brand line and tagline through the hero locale seat', () => {
+  it('renders the brand line through the hero locale seat', () => {
     const renderSlot = vi.fn<(key: string, owner: object, opts?: { fallback?: ReactNode }) => ReactNode>(() => null)
     const view = render(<HeroShell t={makeTranslate(en, commonEn)} renderSlot={renderSlot as never} />)
     expect(view.getByText('Toward Singularity')).toBeTruthy()
-    expect(view.getByText('Singularity · Agentic Intelligence')).toBeTruthy()
-    expect(view.getByText('Beyond assistance. Toward autonomy.')).toBeTruthy()
+    expect(view.getByText('Beyond Assistance, Toward Autonomy')).toBeTruthy()
+    expect(view.queryByText('Beyond assistance. Toward autonomy.')).toBeNull()
     expect(view.queryByText('Preview')).toBeNull()
     expect(renderSlot).toHaveBeenCalledOnce()
     expect(renderSlot.mock.calls[0]?.[0]).toBe('conversation.hero.brand.mark')
@@ -449,12 +449,11 @@ describe('Hero chrome', () => {
     expect(renderSlot.mock.calls[0]?.[2]?.fallback).toBeTruthy()
   })
 
-  it('shows an owner headline instead of the default headline, brand line, and tagline', () => {
+  it('shows an owner headline instead of the default headline and brand line', () => {
     const view = render(<HeroShell t={makeTranslate(en, commonEn)} renderSlot={(() => null) as never} headline="Review demo #42" />)
     expect(view.getByText('Review demo #42')).toBeTruthy()
     expect(view.queryByText('Toward Singularity')).toBeNull()
-    expect(view.queryByText('Singularity · Agentic Intelligence')).toBeNull()
-    expect(view.queryByText('Beyond assistance. Toward autonomy.')).toBeNull()
+    expect(view.queryByText('Beyond Assistance, Toward Autonomy')).toBeNull()
   })
 })
 
@@ -615,7 +614,7 @@ describe('ConversationRoot resident composer', () => {
     expect(b.headerFactory).not.toHaveBeenCalled()
     expect(b.slotCalls).not.toContain('conversation.session.header.actions')
     expect(b.view.getByText('迈向奇点')).toBeTruthy()
-    expect(b.view.getByText('Singularity · 智能体智能')).toBeTruthy()
+    expect(b.view.getByText('Beyond Assistance, Toward Autonomy')).toBeTruthy()
     expect(b.view.queryByTestId('view-chat')).toBeNull()
     // The same machine-backed textarea is live in the hero, and the
     // persistence mirror stays bound (ConversationSession mounts chrome-hidden
