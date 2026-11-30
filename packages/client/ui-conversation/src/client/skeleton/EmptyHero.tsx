@@ -4,7 +4,7 @@
 import { useId } from 'react'
 import type { ReactNode, Ref } from 'react'
 import {
-  AiOpsMark, IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular,
+  IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular, SingularityMark,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { workspaceTitleOf } from '@deepseek-ai/dsh-util-workspace-path'
 import type { ConversationContentProps } from '../contract/slots.ts'
@@ -72,6 +72,23 @@ export function WorkspaceChip({ buttonRef, label, renderSlot, marked = false, me
   )
 }
 
+/**
+ * The default headline with its final word emphasized. A headline without a
+ * space (Chinese, Japanese) renders whole in the title's own weight.
+ * @param props.text - the localized headline.
+ * @returns the headline text, split into a lead and an accented final word when it has one.
+ */
+function HeroHeadline({ text }: { text: string }) {
+  const split = text.lastIndexOf(' ')
+  if (split < 0) return text
+  return (
+    <>
+      <span className={css.titleLead}>{text.slice(0, split + 1)}</span>
+      <span className={css.titleAccent}>{text.slice(split + 1)}</span>
+    </>
+  )
+}
+
 /** Hero chrome props. The workspace row rides the InputBar accessory hole, not here. */
 export interface HeroShellProps {
   /** The owner's locale seat, passed down as a plain prop. */
@@ -100,17 +117,17 @@ export function HeroShell({ t, renderSlot, headline, standalone = false, childre
     title = <span className={css.title}>{headline}</span>
   } else {
     // Own element: keeps the headline text addressable apart from the brand line.
-    const defaultHeadline = <span className={css.title}>{t('hero.headline')}</span>
+    const defaultHeadline = <span className={css.title}><HeroHeadline text={t('hero.headline')} /></span>
     title = standalone ? renderSlot('conversation.hero.headline', {}, { children: defaultHeadline }) : defaultHeadline
   }
   return (
     <div className={css.root}>
       <div className={css.stack}>
         <div className={css.headline}>
-          {/* Brand mark rides the official slot; the AI Ops bolt is the fallback. */}
+          {/* Brand mark rides the official slot; the Singularity atom is the fallback. */}
           <span className={css.mark}>
-            {renderSlot('conversation.hero.brand.mark', { size: 56 }, {
-              fallback: <AiOpsMark size={56} />,
+            {renderSlot('conversation.hero.brand.mark', { size: 96 }, {
+              fallback: <SingularityMark size={96} animated />,
             })}
           </span>
           <span className={css.titleGroup}>

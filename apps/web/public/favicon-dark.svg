@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-	<!-- AI Ops brand mark: the bolt glyph on the brand-blue tile. Fixed brand
-	     colors on purpose — the mark keeps its identity across themes, and the
-	     solid glyph stays legible at 16px tab size. -->
-	<rect width="24" height="24" rx="8" fill="#2563EB"/>
-	<g transform="translate(5.28 5.28) scale(0.56)">
-		<path d="M13 10V3L4 14h7v7l9-11h-7z" fill="#FFFFFF"/>
-	</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+	<!-- Singularity brand mark: blue atom with red electrons. Fixed brand colors
+	     on purpose — the mark keeps its identity across themes. The orbit bands
+	     are heavier than the in-app mark so they stay legible at 16px tab size. -->
+	<path transform="rotate(270 32 32)" d="M2.4 32a29.6 12.2 0 1 0 59.2 0a29.6 12.2 0 1 0 -59.2 0ZM5.6 33.2a26.4 8.6 0 1 0 52.8 0a26.4 8.6 0 1 0 -52.8 0Z" fill="#3B82F6" fill-rule="evenodd"/>
+	<path transform="rotate(30 32 32)" d="M2.4 32a29.6 12.2 0 1 0 59.2 0a29.6 12.2 0 1 0 -59.2 0ZM5.6 33.2a26.4 8.6 0 1 0 52.8 0a26.4 8.6 0 1 0 -52.8 0Z" fill="#3B82F6" fill-rule="evenodd"/>
+	<path transform="rotate(150 32 32)" d="M2.4 32a29.6 12.2 0 1 0 59.2 0a29.6 12.2 0 1 0 -59.2 0ZM5.6 33.2a26.4 8.6 0 1 0 52.8 0a26.4 8.6 0 1 0 -52.8 0Z" fill="#3B82F6" fill-rule="evenodd"/>
+	<circle cx="32" cy="32" r="8" fill="#3B82F6"/>
+	<circle cx="32.6" cy="4.4" r="4.2" fill="#EF4444"/>
+	<circle cx="55.6" cy="46.32" r="4.2" fill="#EF4444"/>
+	<circle cx="7.8" cy="45.28" r="4.2" fill="#EF4444"/>
 </svg>
