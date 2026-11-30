@@ -257,21 +257,28 @@
   max-width: none;
 }
 
+/* Header cells read as column labels: small, muted, and uppercase. */
 .tableScroll th {
   text-align: start;
-  padding: 10px 16px;
+  padding: 8px 16px;
   border-bottom: 0.5px solid var(--dsw-alias-border-l3);
   border-top: none;
   font: var(--dsw-font-markdown-table-head);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dsw-alias-label-secondary);
   max-width: 320px;
   max-width: min(30vw, 320px);
   min-width: 100px;
 }
 
 .tableScroll td {
-  padding: 10px 16px;
+  padding: 9px 16px;
   border-bottom: 0.5px solid var(--dsw-alias-border-l2);
   font: var(--dsw-font-markdown-table);
+  /* Equal-width digits keep figures in a column aligned across rows. */
+  font-variant-numeric: tabular-nums;
   max-width: 320px;
   max-width: min(30vw, 320px);
   min-width: 100px;
@@ -284,6 +291,10 @@
 
 .tableScroll td:last-child {
   padding-right: 0;
+}
+
+.tableScroll tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .tableScroll table code {
