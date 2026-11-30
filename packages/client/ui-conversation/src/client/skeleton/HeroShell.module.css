@@ -23,7 +23,7 @@
   overflow: visible;
 }
 
-/* AI Ops hero: mark above the title with the brand-line pill below it,
+/* Hero: mark above the title with the brand-line pill below it,
    all centered; the workspace row and input card follow in .body. */
 .headline {
   display: flex;
@@ -35,9 +35,28 @@
 }
 
 .mark {
+  position: relative;
   display: block;
   flex: none;
   line-height: 0;
+  /* Own stacking context: the glow paints behind the mark, above the page. */
+  isolation: isolate;
+}
+
+/* Soft brand-blue glow centered on the mark; it fades out before the title. */
+.mark::before {
+  content: '';
+  position: absolute;
+  inset: -72px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--dsw-static-blue-500) 20%, transparent),
+    color-mix(in srgb, var(--dsw-static-blue-500) 6%, transparent) 55%,
+    transparent
+  );
+  pointer-events: none;
 }
 
 .titleGroup {
@@ -55,6 +74,16 @@
   letter-spacing: 0.01em;
   color: var(--dsw-alias-label-primary);
   text-align: center;
+}
+
+/* Two-tone default headline: a light lead and a heavier brand-blue final word. */
+.titleLead {
+  font-weight: 400;
+}
+
+.titleAccent {
+  font-weight: 700;
+  color: var(--dsw-static-blue-500);
 }
 
 /* Brand line: the deployment's product line under the title, set in the

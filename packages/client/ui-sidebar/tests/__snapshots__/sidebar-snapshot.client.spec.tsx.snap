@@ -131,6 +131,24 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
           class="brandIdentity"
         >
           <span
+            class="brandMark"
+          >
+            <div
+              data-slot="sidebar.brand.mark"
+              style="display: contents;"
+            >
+              <svg
+                aria-hidden="true"
+                data-content="2f1a1527"
+                fill="none"
+                height="22"
+                overflow="visible"
+                viewBox="0 0 64 64"
+                width="22"
+              />
+            </div>
+          </span>
+          <span
             class="brandName"
           >
             <div
@@ -270,10 +288,11 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
           >
             <svg
               aria-hidden="true"
-              data-content="24fd5f13"
+              data-content="2f1a1527"
               fill="none"
               height="24"
-              viewBox="0 0 24 24"
+              overflow="visible"
+              viewBox="0 0 64 64"
               width="24"
             />
           </div>
@@ -389,6 +408,24 @@ exports[`sidebar shell snapshots > renders the expanded column (brand name, pane
           aria-hidden="true"
           class="brandIdentity"
         >
+          <span
+            class="brandMark"
+          >
+            <div
+              data-slot="sidebar.brand.mark"
+              style="display: contents;"
+            >
+              <svg
+                aria-hidden="true"
+                data-content="2f1a1527"
+                fill="none"
+                height="22"
+                overflow="visible"
+                viewBox="0 0 64 64"
+                width="22"
+              />
+            </div>
+          </span>
           <span
             class="brandName"
           >
@@ -522,6 +559,24 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
           aria-hidden="true"
           class="brandIdentity"
         >
+          <span
+            class="brandMark"
+          >
+            <div
+              data-slot="sidebar.brand.mark"
+              style="display: contents;"
+            >
+              <svg
+                aria-hidden="true"
+                data-content="2f1a1527"
+                fill="none"
+                height="22"
+                overflow="visible"
+                viewBox="0 0 64 64"
+                width="22"
+              />
+            </div>
+          </span>
           <span
             class="brandName"
           >

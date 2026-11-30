@@ -435,7 +435,7 @@ describe('Hero chrome', () => {
   it('renders the brand line through the hero locale seat', () => {
     const renderSlot = vi.fn<(key: string, owner: object, opts?: { fallback?: ReactNode }) => ReactNode>(() => null)
     const view = render(<HeroShell t={makeTranslate(en, commonEn)} renderSlot={renderSlot as never} />)
-    expect(view.getByText('Toward Singularity')).toBeTruthy()
+    expect(view.getByText('Singularity').parentElement?.textContent).toBe('Toward Singularity')
     expect(view.getByText('Beyond Assistance, Toward Autonomy')).toBeTruthy()
     expect(view.queryByText('Beyond assistance. Toward autonomy.')).toBeNull()
     expect(view.queryByText('Preview')).toBeNull()
@@ -445,7 +445,7 @@ describe('Hero chrome', () => {
     if (brandMarkOwner === undefined || !('size' in brandMarkOwner)) {
       throw new Error('hero brand-mark owner must provide size')
     }
-    expect(brandMarkOwner.size).toBe(56)
+    expect(brandMarkOwner.size).toBe(96)
     expect(renderSlot.mock.calls[0]?.[2]?.fallback).toBeTruthy()
   })
 

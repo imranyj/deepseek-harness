@@ -87,13 +87,13 @@ describe('SidebarRoot.module.css', () => {
   })
 
   it('keeps the reviewed expanded spacing separate from rail and caption controls', () => {
-    expect(declarations('.logoRow')?.get('padding')).toBe('8px 0 8px 12px')
+    expect(declarations('.logoRow')?.get('padding')).toBe('0 0 14px 12px')
     expect(declarations('.logoRow')?.get('margin-bottom')).toBe('0')
     expect(css).not.toContain('newSession')
     expect(declarations(":global(html[data-platform='darwin']:not([data-fullscreen])) .root:not(.collapsed) > .topStrip > .toggle")?.get('transform')).toBe('translateX(4px)')
     expect(css).not.toContain(':not(.fading)')
     expect(declarations('.topStrip')?.get('height')).toBe('52px')
-    expect(declarations('.root.collapsed')?.get('padding')).toBe('18px 10px 6px')
+    expect(declarations('.root.collapsed')?.get('padding')).toBe('7px 10px 6px')
   })
 
   it('moves the upper controls while the settings seat only fades', () => {

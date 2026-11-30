@@ -36,9 +36,8 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
     /** Non-interactive notification inside the collapsed sidebar expand button. */
     'sidebar.toggle.badge': { kind: 'single'; scope: 'root'; owner: Record<never, never> }
     /**
-     * Brand mark rendered in the expanded brand row and collapsed rail.
-     * Rendered in the collapsed rail's toggle resting state only. Declared
-     * by this package's `sidebar` entry; deployments may replace the shell's
+     * Brand mark rendered in the expanded brand row and in the collapsed
+     * rail's toggle resting state. Declared by this package's `sidebar` entry; deployments may replace the shell's
      * mark fallback without replacing the surrounding controls.
      */
     'sidebar.brand.mark': { kind: 'single'; scope: 'root'; owner: SidebarBrandMarkOwnerProps }

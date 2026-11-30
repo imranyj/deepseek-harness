@@ -35,11 +35,12 @@
   background: transparent;
 }
 
-/* Rail geometry (figma rail spec): 36x36 control boxes centered in the 56px
-   rail (10px side padding), 12px vertical rhythm, 18px from the rail top to
-   the whale's box (24px to the 24-wide whale glyph itself). */
+/* Rail geometry: 36x36 control boxes centered in the 56px rail (10px side
+   padding) with 12px vertical rhythm. The 7px top padding centers the first
+   box 25px below the rail top, level with the conversation header's title
+   row (10px inset + 30px row) and with the expanded brand. */
 .root.collapsed {
-  padding: 18px 10px 6px;
+  padding: 7px 10px 6px;
 }
 
 /* The brand stays in the sidebar; fixed caption controls survive zero-width collapse. */
@@ -218,13 +219,16 @@
 
 /* The strip's full 52px foot leaves the wordmark too low; the content column
    tucks 12px back under it, still clear of the toggle (28px control centered
-   in the strip ends at y 40). */
+   in the strip ends at y 40). Below the strip the row keeps symmetric 8px
+   vertical padding: no conversation title sits beside it to align with. */
 .topStrip + .logoRow {
+  height: 60px;
   margin-top: -12px;
+  padding: 8px 0 8px 12px;
 }
 
-/* Logo row: 8px vertical and leading padding, with no trailing padding or
-   bottom margin. Expanded keeps the panel toggle at the
+/* Logo row: 14px bottom padding, 12px leading padding, and no top padding,
+   trailing padding or bottom margin. Expanded keeps the panel toggle at the
    right edge; the rail gives every control the same base left anchor before
    the shared entry translation is applied. macOS hiddenInset titlebar: the row
    is marked `data-window-drag` in markup (SidebarRoot), so ui-web base.css's
@@ -241,10 +245,12 @@
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  height: 60px;
+  height: 52px;
   /* 12px matches the navigation rows' content inset (root 8 + row 12 - paint
-     inset 3), so the brand aligns with the menu items below. */
-  padding: 8px 0 8px 12px;
+     inset 3), so the brand aligns with the menu items below. The bottom-only
+     vertical padding centers the brand 25px below the column top, level with
+     the conversation header's title row (10px inset + 30px row). */
+  padding: 0 0 14px 12px;
   margin-bottom: 0;
   box-sizing: border-box;
   overflow: hidden;
@@ -291,6 +297,12 @@
   gap: 8px;
   height: 32px;
   min-width: 0;
+}
+
+.brandMark {
+  display: block;
+  flex: none;
+  line-height: 0;
 }
 
 .brandName {
@@ -596,7 +608,7 @@
 /* New Session is the list's primary action: a hairline ring on the row's
    fill edge sets it apart from the navigation rows, in both column states. */
 .newRow {
-  box-shadow: inset 0 0 0 1px var(--dsw-alias-border-l3);
+  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l3);
 }
 
 .panelRow:focus-visible {
