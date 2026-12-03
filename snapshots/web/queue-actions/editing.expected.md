@@ -14,8 +14,8 @@
 - button "Context injection skill-catalog"
 - button "Context injection time-context"
 - paragraph: partial
-- status: Deep diving
-- text: Deep diving for {{duration}} ···
+- status: Steering
+- text: Steering for {{duration}} ···
 - button "2 queued messages" [disabled] [expanded]
 - list:
   - listitem:
