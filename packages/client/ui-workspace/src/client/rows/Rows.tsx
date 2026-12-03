@@ -588,6 +588,8 @@ export function SessionNodeItem({
       } })}
       onPointerEnter={marquee.onPointerEnter}
       onPointerLeave={marquee.onPointerLeave}
+      onFocus={marquee.onFocus}
+      onBlur={marquee.onBlur}
       draggable={draggable}
       onDragStart={!draggable
         ? undefined

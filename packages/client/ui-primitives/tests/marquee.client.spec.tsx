@@ -84,6 +84,32 @@ describe('useHoverMarquee', () => {
     expect(text.hasAttribute('data-marquee')).toBe(true)
   })
 
+  it('marquees clipped text while keyboard focus is inside its row, and rests on blur', () => {
+    render(<Row text="Focused clip" />)
+    const row = screen.getByRole('row')
+    const { text } = parts()
+    geometry(text, 320, 180)
+    // Any key makes the last input keyboard, so the focus below is a keyboard focus.
+    fireEvent.keyDown(window, { key: 'Tab' })
+    fireEvent.focus(row)
+    expect(marquee(text)).toEqual(['', '140px', '4667ms'])
+    fireEvent.blur(row)
+    expect(marquee(text)).toEqual([undefined, '', ''])
+  })
+
+  it('leaves focus that a pointer owns at rest', () => {
+    render(<Row text="Pointer focus" />)
+    const row = screen.getByRole('row')
+    const { text } = parts()
+    geometry(text, 320, 180)
+    fireEvent.pointerDown(row, { pointerType: 'mouse' })
+    fireEvent.focus(row)
+    expect(text.hasAttribute('data-marquee')).toBe(false)
+    fireEvent.blur(row)
+    // Return the shared input modality to keyboard for the tests that follow.
+    fireEvent.keyDown(window, { key: 'Tab' })
+  })
+
   it('ignores hover before its text element mounts', () => {
     function Detached() {
       const ref = useRef<HTMLSpanElement>(null)
