@@ -28,13 +28,13 @@
 }
 
 .language {
-  color: var(--dsw-alias-label-tertiary);
+  color: var(--dsw-alias-label-secondary);
   flex: none;
   font-family: var(--ds-font-family-code);
 }
 
 .title {
-  color: var(--dsw-alias-label-tertiary);
+  color: var(--dsw-alias-label-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -49,7 +49,7 @@
 
 .status {
   margin-right: 8px;
-  color: var(--dsw-alias-label-tertiary);
+  color: var(--dsw-alias-label-secondary);
   white-space: nowrap;
 }
 
