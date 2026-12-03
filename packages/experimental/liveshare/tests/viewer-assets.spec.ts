@@ -30,8 +30,8 @@ function ownerContext(services: Record<string, unknown>): Context {
  */
 const TOP_LEVEL_CONTENT_TYPES: Record<string, string> = {
   '/manifest.webmanifest': 'application/manifest+json',
-  '/favicon.svg': 'image/svg+xml',
-  '/favicon-dark.svg': 'image/svg+xml',
+  '/favicon.png': 'image/png',
+  '/favicon-dark.png': 'image/png',
 }
 
 /** A webserver double whose resource read is the only member the page reader calls. */
@@ -186,11 +186,11 @@ describe('viewer page top-level files', () => {
     const { read, asked } = recordingService()
     onTestFinished(() => { read.close() })
 
-    for (const path of ['manifest.webmanifest', 'favicon.svg', 'favicon-dark.svg', 'manifest.webmanifest?rev=3']) {
+    for (const path of ['manifest.webmanifest', 'favicon.png', 'favicon-dark.png', 'manifest.webmanifest?rev=3']) {
       expect((await read.answer('share', { op: 'asset', path }, alice)).status).toBe(200)
     }
 
-    expect(asked).toEqual(['manifest.webmanifest', 'favicon.svg', 'favicon-dark.svg', 'manifest.webmanifest?rev=3'])
+    expect(asked).toEqual(['manifest.webmanifest', 'favicon.png', 'favicon-dark.png', 'manifest.webmanifest?rev=3'])
   })
 
   it('keeps every other top-level name refused, including a sibling of an admitted one', async () => {
@@ -198,7 +198,7 @@ describe('viewer page top-level files', () => {
     onTestFinished(() => { read.close() })
 
     for (const path of [
-      'robots.txt', 'manifest.json', 'favicon.svg.map', 'favicon.svg/extra', 'assets', '/assets', 'plugins',
+      'robots.txt', 'manifest.json', 'favicon.png.map', 'favicon.png/extra', 'assets', '/assets', 'plugins',
     ]) {
       expect(await read.answer('share', { op: 'asset', path }, alice))
         .toEqual({ status: 404, body: { error: 'asset-not-found' } })
@@ -282,12 +282,12 @@ describe('viewer page top-level files', () => {
 
     expect(await readViewerAsset(ctx, 'manifest.webmanifest?rev=3', readerPeer))
       .toMatchObject({ status: 200, body: { contentType: 'application/manifest+json' } })
-    expect(await readViewerAsset(ctx, 'favicon.svg', readerPeer))
-      .toMatchObject({ status: 200, body: { contentType: 'image/svg+xml' } })
-    expect(await readViewerAsset(ctx, 'favicon-dark.svg', readerPeer))
-      .toMatchObject({ status: 200, body: { contentType: 'image/svg+xml' } })
+    expect(await readViewerAsset(ctx, 'favicon.png', readerPeer))
+      .toMatchObject({ status: 200, body: { contentType: 'image/png' } })
+    expect(await readViewerAsset(ctx, 'favicon-dark.png', readerPeer))
+      .toMatchObject({ status: 200, body: { contentType: 'image/png' } })
     // The directory form stays refused, so admitting names is not a directory grant.
-    expect(await readViewerAsset(ctx, 'favicon.svg/extra', readerPeer))
+    expect(await readViewerAsset(ctx, 'favicon.png/extra', readerPeer))
       .toEqual({ status: 404, body: { error: 'asset-not-found' } })
   })
 })

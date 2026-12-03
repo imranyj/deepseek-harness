@@ -127,7 +127,7 @@ export function HeroShell({ t, renderSlot, headline, standalone = false, childre
           {/* Brand mark rides the official slot; the Singularity atom is the fallback. */}
           <span className={css.mark}>
             {renderSlot('conversation.hero.brand.mark', { size: 96 }, {
-              fallback: <SingularityMark size={96} animated />,
+              fallback: <SingularityMark size={96} />,
             })}
           </span>
           <span className={css.titleGroup}>
