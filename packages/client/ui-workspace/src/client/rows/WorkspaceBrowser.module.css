@@ -539,7 +539,9 @@
 @media (hover: hover) {
   .sessionOverflowButton:hover {
     background: transparent;
-    color: var(--dsw-alias-label-secondary);
+    /* One step stronger than the resting tertiary ink in either theme, where
+       secondary already sits at that step in light. */
+    color: color-mix(in srgb, var(--dsw-alias-label-primary) 65%, var(--dsw-alias-label-tertiary));
   }
 }
 
