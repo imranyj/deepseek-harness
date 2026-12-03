@@ -1,0 +1,24 @@
+# Keep the build context small and free of local state and secrets.
+.git
+**/node_modules
+**/lib
+**/dist
+**/*.tsbuildinfo
+.artifacts
+.dsh-build
+.dsh-report
+.ui-review
+.playwright-mcp
+.worktrees
+worktrees
+.agents/worktrees
+.env
+.env.*
+**/.env
+**/.env.*
+*.p12
+.claude
+.vscode
+.idea
+.DS_Store
+coverage
