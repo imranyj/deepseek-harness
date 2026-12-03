@@ -692,7 +692,7 @@ async function pollStream(
  * requests them by exact name. The Relay admits the same three names and forwards their reads, so both
  * halves of the channel hold one list: admitting them makes no other top-level file readable.
  */
-const VIEWER_TOP_LEVEL_FILES: readonly string[] = ['manifest.webmanifest', 'favicon.svg', 'favicon-dark.svg']
+const VIEWER_TOP_LEVEL_FILES: readonly string[] = ['manifest.webmanifest', 'favicon.png', 'favicon-dark.png']
 
 /**
  * Whether one page-relative path names a resource of the served page: the index, a shell asset, a client
@@ -708,7 +708,7 @@ function isViewerAssetPath(path: string): boolean {
   if (namesSourceMap(path)) return false
   if (path === '' || path === 'index.html' || path.startsWith('assets/') || path.startsWith('plugins/')) return true
   // A top-level file carries no directory, so only the part before any query is compared: a prefix match
-  // would admit a sibling such as `favicon.svg.map`.
+  // would admit a sibling such as `favicon.png.map`.
   const pathname = path.split('?')[0] as string
   return VIEWER_TOP_LEVEL_FILES.some(name => pathname === name)
 }

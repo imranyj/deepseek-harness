@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, stat } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
@@ -127,16 +127,12 @@ it('decodes every generated and shipped icon with full artwork and its intended 
   } finally { await browser.close() }
 })
 
-it('ships fixed-color favicons selected by document media queries', async () => {
+it('ships the Singularity logo as favicons selected by document media queries', async () => {
   const index = await readFile(join(DIST_ROOT, 'index.html'), 'utf8')
-  expect(index).toContain('<link rel="icon" type="image/svg+xml" href="./favicon-dark.svg" media="(prefers-color-scheme: dark)" />')
-  expect(index).toContain('<link rel="icon" type="image/svg+xml" href="./favicon.svg" media="(prefers-color-scheme: light)" />')
-  const light = await readFile(join(DIST_ROOT, 'favicon.svg'), 'utf8')
-  const dark = await readFile(join(DIST_ROOT, 'favicon-dark.svg'), 'utf8')
-  expect(light).not.toContain('<style>')
-  expect(light).toContain('fill="#000"')
-  expect(dark).toContain('fill="#fff"')
-  expect(dark.replace('fill="#fff"', 'fill="#000"')).toBe(light)
+  expect(index).toContain('<link rel="icon" type="image/png" href="./favicon-dark.png" media="(prefers-color-scheme: dark)" />')
+  expect(index).toContain('<link rel="icon" type="image/png" href="./favicon.png" media="(prefers-color-scheme: light)" />')
+  expect((await stat(join(DIST_ROOT, 'favicon.png'))).size).toBeGreaterThan(0)
+  expect((await stat(join(DIST_ROOT, 'favicon-dark.png'))).size).toBeGreaterThan(0)
 })
 
 it('preserves fractional coverage along the Apple icon curves', async () => {

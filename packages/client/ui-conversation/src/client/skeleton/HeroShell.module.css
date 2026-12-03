@@ -39,24 +39,7 @@
   display: block;
   flex: none;
   line-height: 0;
-  /* Own stacking context: the glow paints behind the mark, above the page. */
   isolation: isolate;
-}
-
-/* Soft brand-blue glow centered on the mark; it fades out before the title. */
-.mark::before {
-  content: '';
-  position: absolute;
-  inset: -72px;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--dsw-static-blue-500) 20%, transparent),
-    color-mix(in srgb, var(--dsw-static-blue-500) 6%, transparent) 55%,
-    transparent
-  );
-  pointer-events: none;
 }
 
 .titleGroup {

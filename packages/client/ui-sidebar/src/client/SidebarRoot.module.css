@@ -318,7 +318,9 @@
 }
 
 .fallbackBrandName {
-  font-size: 22px;
+  /* 22px * 1.2; the color matches the Singularity logo's blue. */
+  font-size: 26.4px;
+  color: #0062fb;
   font-weight: 700;
   letter-spacing: 0px;
   white-space: nowrap;

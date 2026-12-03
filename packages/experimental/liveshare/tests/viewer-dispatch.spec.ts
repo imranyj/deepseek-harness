@@ -884,8 +884,8 @@ describe('page assets', () => {
 
   it('serves a top-level file and a source-map query without admitting the map', async () => {
     const h = harness()
-    h.deps.readAsset!.mockResolvedValue({ status: 200, body: { contentType: 'image/svg+xml', base64: '' } })
-    await h.dispatch.answer('share-1', { op: 'asset', path: 'favicon.svg?v=1' }, viewer)
+    h.deps.readAsset!.mockResolvedValue({ status: 200, body: { contentType: 'image/png', base64: '' } })
+    await h.dispatch.answer('share-1', { op: 'asset', path: 'favicon.png?v=1' }, viewer)
     await h.dispatch.answer('share-1', { op: 'asset', path: 'assets/app.js.map&rev=1' }, viewer)
     expect(h.deps.readAsset).toHaveBeenCalledTimes(1)
   })
