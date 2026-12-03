@@ -5,16 +5,18 @@
    alias the markdown code-block tokens so highlighted and plain blocks agree. */
 
 :root {
-  --shiki-foreground: var(--dsw-alias-label-primary);
+  /* Light code blocks sit on a near-white fill, so default text and the
+     neutral tokens use dark values; the lighter grays read as faint here. */
+  --shiki-foreground: #1f2328;
   --shiki-background: var(--dsw-alias-markdown-code-block);
   --shiki-token-constant: #1c7ed6;
   --shiki-token-string: #2f9e44;
-  --shiki-token-comment: #868e96;
+  --shiki-token-comment: #5c636a;
   --shiki-token-keyword: #d6336c;
   --shiki-token-parameter: #e8590c;
   --shiki-token-function: #6741d9;
   --shiki-token-string-expression: #2b8a3e;
-  --shiki-token-punctuation: #495057;
+  --shiki-token-punctuation: #343a40;
   --shiki-token-link: #1971c2;
 }
 
