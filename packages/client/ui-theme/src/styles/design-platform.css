@@ -202,6 +202,9 @@ body {
   --dsw-alias-brand-primary-new-colorprimary-new-color: rgb(65, 118, 230);
   --dsw-alias-brand-primary: var(--dsw-static-neutral-bluish-1000);
   --dsw-alias-brand-text: var(--dsw-static-neutral-bluish-1000);
+  /* Singularity brand ink on light surfaces: the neon blue shared by the
+     wordmark, the hero headline accent, and the mark artwork. */
+  --dsw-alias-brand-ink: #1f51ff;
   --dsw-alias-button-contrast-fill: var(--dsw-static-neutral-bluish-700);
   --dsw-alias-button-elevated-fill: var(--dsw-static-neutral-bluish-00);
   --dsw-alias-button-floating-fill: var(--dsw-static-neutral-bluish-00);
@@ -354,6 +357,9 @@ body[data-ds-dark-theme] {
   --dsw-alias-brand-primary-new-colorprimary-new-color: var(--dsw-static-deepseek-450);
   --dsw-alias-brand-primary: var(--dsw-static-neutral-bluish-50);
   --dsw-alias-brand-text: var(--dsw-static-neutral-bluish-50);
+  /* Singularity brand ink on dark surfaces: the mark artwork's blue, shared by
+     the wordmark and the hero headline accent. */
+  --dsw-alias-brand-ink: #338ced;
   --dsw-alias-button-contrast-fill: var(--dsw-static-neutral-bluish-50);
   --dsw-alias-button-elevated-fill: var(--dsw-static-neutral-bluish-750);
   --dsw-alias-button-floating-fill: var(--dsw-static-neutral-bluish-850);
