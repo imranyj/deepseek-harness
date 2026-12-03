@@ -1,0 +1,13 @@
+/* The light theme draws the mark in the brand ink; the dark theme keeps the
+   logo artwork's own ink. */
+.dark {
+  display: none;
+}
+
+:global(body[data-ds-dark-theme]) .light {
+  display: none;
+}
+
+:global(body[data-ds-dark-theme]) .dark {
+  display: inline;
+}
