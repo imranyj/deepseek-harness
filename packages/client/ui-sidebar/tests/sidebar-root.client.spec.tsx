@@ -398,6 +398,7 @@ describe('SidebarRoot shell', () => {
 it('keeps the macOS sidebar toggle in its top strip', () => {
   document.documentElement.dataset.platform = 'darwin'
   const shell = mountShell()
+  expect(document.querySelector('[data-window-drag]')?.className).toContain('topStrip')
   vi.useFakeTimers()
   fireEvent.click(screen.getByRole('button', { name: en['toggle.collapse'] }))
   expect(shell.toggleSidebar).toHaveBeenCalledOnce()
@@ -411,7 +412,6 @@ it('keeps the macOS sidebar toggle in its top strip', () => {
   expect(screen.getByTestId('custom-brand-mark')).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'New session' }))
   expect(shell.trackEntryClick).toHaveBeenCalledExactlyOnceWith({ menu_name: 'new_session', position: 'sidebar' })
-  expect(document.querySelector('[data-window-drag]')?.className).toContain('topStrip')
   cleanup()
   mountShell({ collapsed: true, width: 0 })
   expect(document.querySelector('[class*="topStrip"]')?.hasAttribute('data-window-drag')).toBe(false)

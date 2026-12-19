@@ -352,7 +352,7 @@ describe('ui-session-panel browser half', () => {
     expect(parts()?.map(part => part.count)).toEqual([1, 2, 0])
 
     // Reader reorder updates island order and notifies subscribed island listeners.
-    panel.moveSection('jobs', 'environment', 'after')
+    panel.moveSection('jobs', 'subagents', 'before')
     await flush()
     expect(islandListener).toHaveBeenCalledTimes(2)
     expect(parts()?.map(part => part.id)).toEqual(['jobs', 'subagents', 'terminal'])

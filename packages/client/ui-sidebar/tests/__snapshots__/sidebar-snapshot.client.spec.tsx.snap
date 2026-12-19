@@ -2,6 +2,7 @@
 
 exports[`sidebar shell snapshots > renders Windows caption controls in expanded and collapsed states > windows collapsed 1`] = `
 <div
+  data-plugin=""
   data-slot="sidebar"
   style="display: contents;"
 >
@@ -28,6 +29,7 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
           width="16"
         />
         <div
+          data-plugin=""
           data-slot="sidebar.toggle.badge"
           style="display: contents;"
         />
@@ -62,10 +64,12 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
             </span>
           </button>
           <div
+            data-plugin=""
             data-slot="sidebar.panellist.settings"
             style="display: contents;"
           />
           <div
+            data-plugin=""
             data-slot="sidebar.session.action"
             style="display: contents;"
           />
@@ -74,6 +78,7 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
           class="regionArea"
         >
           <div
+            data-plugin=""
             data-slot="sidebar.workspaces"
             style="display: contents;"
           />
@@ -91,6 +96,7 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
         class="footerActions"
       >
         <div
+          data-plugin=""
           data-slot="sidebar.footer.action"
           style="display: contents;"
         />
@@ -99,6 +105,7 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
         class="settingsArea"
       >
         <div
+          data-plugin=""
           data-slot="sidebar.settings"
           style="display: contents;"
         />
@@ -110,6 +117,7 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
 
 exports[`sidebar shell snapshots > renders Windows caption controls in expanded and collapsed states > windows expanded 1`] = `
 <div
+  data-plugin=""
   data-slot="sidebar"
   style="display: contents;"
 >
@@ -134,16 +142,26 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
             class="brandMark"
           >
             <div
+              data-plugin=""
               data-slot="sidebar.brand.mark"
               style="display: contents;"
             >
-              <svg
+              <img
+                alt=""
                 aria-hidden="true"
-                data-content="2f1a1527"
-                fill="none"
+                class="light"
+                draggable="false"
                 height="22"
-                overflow="visible"
-                viewBox="0 0 64 64"
+                src="/assets/singularity-logo-light.png"
+                width="22"
+              />
+              <img
+                alt=""
+                aria-hidden="true"
+                class="dark"
+                draggable="false"
+                height="22"
+                src="/assets/singularity-logo.png"
                 width="22"
               />
             </div>
@@ -152,6 +170,7 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
             class="brandName"
           >
             <div
+              data-plugin=""
               data-slot="sidebar.brand.name"
               style="display: contents;"
             >
@@ -213,10 +232,12 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
             </span>
           </button>
           <div
+            data-plugin=""
             data-slot="sidebar.panellist.settings"
             style="display: contents;"
           />
           <div
+            data-plugin=""
             data-slot="sidebar.session.action"
             style="display: contents;"
           />
@@ -225,6 +246,7 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
           class="regionArea"
         >
           <div
+            data-plugin=""
             data-slot="sidebar.workspaces"
             style="display: contents;"
           />
@@ -242,6 +264,7 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
         class="footerActions"
       >
         <div
+          data-plugin=""
           data-slot="sidebar.footer.action"
           style="display: contents;"
         />
@@ -250,6 +273,7 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
         class="settingsArea"
       >
         <div
+          data-plugin=""
           data-slot="sidebar.settings"
           style="display: contents;"
         />
@@ -261,6 +285,7 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
 
 exports[`sidebar shell snapshots > renders the collapsed rail after the crossfade settles, in place 1`] = `
 <div
+  data-plugin=""
   data-slot="sidebar"
   style="display: contents;"
 >
@@ -283,16 +308,26 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
           class="railMark"
         >
           <div
+            data-plugin=""
             data-slot="sidebar.brand.mark"
             style="display: contents;"
           >
-            <svg
+            <img
+              alt=""
               aria-hidden="true"
-              data-content="2f1a1527"
-              fill="none"
+              class="light"
+              draggable="false"
               height="24"
-              overflow="visible"
-              viewBox="0 0 64 64"
+              src="/assets/singularity-logo-light.png"
+              width="24"
+            />
+            <img
+              alt=""
+              aria-hidden="true"
+              class="dark"
+              draggable="false"
+              height="24"
+              src="/assets/singularity-logo.png"
               width="24"
             />
           </div>
@@ -306,6 +341,7 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
           width="18"
         />
         <div
+          data-plugin=""
           data-slot="sidebar.toggle.badge"
           style="display: contents;"
         />
@@ -340,10 +376,12 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
             </span>
           </button>
           <div
+            data-plugin=""
             data-slot="sidebar.panellist.settings"
             style="display: contents;"
           />
           <div
+            data-plugin=""
             data-slot="sidebar.session.action"
             style="display: contents;"
           />
@@ -352,6 +390,7 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
           class="regionArea"
         >
           <div
+            data-plugin=""
             data-slot="sidebar.workspaces"
             style="display: contents;"
           />
@@ -369,6 +408,7 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
         class="footerActions"
       >
         <div
+          data-plugin=""
           data-slot="sidebar.footer.action"
           style="display: contents;"
         />
@@ -377,6 +417,7 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
         class="settingsArea"
       >
         <div
+          data-plugin=""
           data-slot="sidebar.settings"
           style="display: contents;"
         />
@@ -388,6 +429,7 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
 
 exports[`sidebar shell snapshots > renders the expanded column (brand name, panel entries, empty holes) 1`] = `
 <div
+  data-plugin=""
   data-slot="sidebar"
   style="display: contents;"
 >
@@ -412,16 +454,26 @@ exports[`sidebar shell snapshots > renders the expanded column (brand name, pane
             class="brandMark"
           >
             <div
+              data-plugin=""
               data-slot="sidebar.brand.mark"
               style="display: contents;"
             >
-              <svg
+              <img
+                alt=""
                 aria-hidden="true"
-                data-content="2f1a1527"
-                fill="none"
+                class="light"
+                draggable="false"
                 height="22"
-                overflow="visible"
-                viewBox="0 0 64 64"
+                src="/assets/singularity-logo-light.png"
+                width="22"
+              />
+              <img
+                alt=""
+                aria-hidden="true"
+                class="dark"
+                draggable="false"
+                height="22"
+                src="/assets/singularity-logo.png"
                 width="22"
               />
             </div>
@@ -430,6 +482,7 @@ exports[`sidebar shell snapshots > renders the expanded column (brand name, pane
             class="brandName"
           >
             <div
+              data-plugin=""
               data-slot="sidebar.brand.name"
               style="display: contents;"
             >
@@ -491,10 +544,12 @@ exports[`sidebar shell snapshots > renders the expanded column (brand name, pane
             </span>
           </button>
           <div
+            data-plugin=""
             data-slot="sidebar.panellist.settings"
             style="display: contents;"
           />
           <div
+            data-plugin=""
             data-slot="sidebar.session.action"
             style="display: contents;"
           />
@@ -503,6 +558,7 @@ exports[`sidebar shell snapshots > renders the expanded column (brand name, pane
           class="regionArea"
         >
           <div
+            data-plugin=""
             data-slot="sidebar.workspaces"
             style="display: contents;"
           />
@@ -520,6 +576,7 @@ exports[`sidebar shell snapshots > renders the expanded column (brand name, pane
         class="footerActions"
       >
         <div
+          data-plugin=""
           data-slot="sidebar.footer.action"
           style="display: contents;"
         />
@@ -528,6 +585,7 @@ exports[`sidebar shell snapshots > renders the expanded column (brand name, pane
         class="settingsArea"
       >
         <div
+          data-plugin=""
           data-slot="sidebar.settings"
           style="display: contents;"
         />
@@ -539,6 +597,7 @@ exports[`sidebar shell snapshots > renders the expanded column (brand name, pane
 
 exports[`sidebar shell snapshots > renders the expanded column in the default locale (zh, no setLocale) 1`] = `
 <div
+  data-plugin=""
   data-slot="sidebar"
   style="display: contents;"
 >
@@ -563,16 +622,26 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
             class="brandMark"
           >
             <div
+              data-plugin=""
               data-slot="sidebar.brand.mark"
               style="display: contents;"
             >
-              <svg
+              <img
+                alt=""
                 aria-hidden="true"
-                data-content="2f1a1527"
-                fill="none"
+                class="light"
+                draggable="false"
                 height="22"
-                overflow="visible"
-                viewBox="0 0 64 64"
+                src="/assets/singularity-logo-light.png"
+                width="22"
+              />
+              <img
+                alt=""
+                aria-hidden="true"
+                class="dark"
+                draggable="false"
+                height="22"
+                src="/assets/singularity-logo.png"
                 width="22"
               />
             </div>
@@ -581,6 +650,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
             class="brandName"
           >
             <div
+              data-plugin=""
               data-slot="sidebar.brand.name"
               style="display: contents;"
             >
@@ -642,10 +712,12 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
             </span>
           </button>
           <div
+            data-plugin=""
             data-slot="sidebar.panellist.settings"
             style="display: contents;"
           />
           <div
+            data-plugin=""
             data-slot="sidebar.session.action"
             style="display: contents;"
           />
@@ -654,6 +726,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
           class="regionArea"
         >
           <div
+            data-plugin=""
             data-slot="sidebar.workspaces"
             style="display: contents;"
           />
@@ -671,6 +744,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
         class="footerActions"
       >
         <div
+          data-plugin=""
           data-slot="sidebar.footer.action"
           style="display: contents;"
         />
@@ -679,6 +753,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
         class="settingsArea"
       >
         <div
+          data-plugin=""
           data-slot="sidebar.settings"
           style="display: contents;"
         />

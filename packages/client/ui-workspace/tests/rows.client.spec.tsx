@@ -464,6 +464,8 @@ describe('workspace browser rows', () => {
     Object.defineProperty(title, 'clientWidth', { value: 160, configurable: true })
     fireEvent.pointerEnter(row)
     expect(title.style.getPropertyValue('--dsh-marquee-range')).toBe('240px')
+    // A real right-click presses the pointer first, so the focus it moves is not keyboard focus.
+    fireEvent.pointerDown(row)
     fireEvent.contextMenu(row, { clientX: 10, clientY: 10 })
     const opener = openMenu.mock.lastCall?.[2] as string
     view.rerender(<SessionNodeItem {...props} useContextMenuOpener={select => select(opener)} />)
