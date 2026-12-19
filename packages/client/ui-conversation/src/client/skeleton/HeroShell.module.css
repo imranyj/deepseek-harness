@@ -30,8 +30,10 @@
   flex-direction: column;
   align-items: center;
   /* Mark above the title block. */
-  gap: 14px;
+  gap: 20px;
   min-width: 0;
+  /* Separates the brand block from the workspace row beyond the stack's own gap. */
+  margin-bottom: 20px;
 }
 
 .mark {
@@ -40,21 +42,25 @@
   flex: none;
   line-height: 0;
   isolation: isolate;
+  /* The mark's artwork fills its square's width but only the middle 46% of
+     its height; the negative margin removes most of the empty bands so the
+     gaps above and below are measured from the visible artwork. */
+  margin-block: -28px;
 }
 
 .titleGroup {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
 .title {
-  font-size: 30px;
-  line-height: 38px;
+  font-size: 32px;
+  line-height: 40px;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
   color: var(--dsw-alias-label-primary);
   text-align: center;
 }
@@ -70,13 +76,15 @@
 }
 
 /* Brand line: the deployment's product line under the title, set in the
-   primary label ink without a fill. */
+   secondary label ink without a fill so the title stays the dominant line. */
 .brandLine {
-  color: var(--dsw-alias-label-primary);
-  font-size: 12px;
-  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  line-height: 16px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.16em;
+  /* Offsets the trailing letter-space so the tracked line centers optically. */
+  margin-right: -0.16em;
   text-transform: uppercase;
   white-space: nowrap;
 }

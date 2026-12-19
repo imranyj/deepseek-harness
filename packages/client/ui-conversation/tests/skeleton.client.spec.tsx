@@ -455,7 +455,7 @@ describe('Hero chrome', () => {
     expect(renderSlot).toHaveBeenCalledOnce()
     expect(renderSlot.mock.calls[0]?.[0]).toBe('conversation.hero.brand.mark')
     // The occupant receives only the requested edge; it styles its own mark.
-    expect(renderSlot.mock.calls[0]?.[1]).toEqual({ size: 96 })
+    expect(renderSlot.mock.calls[0]?.[1]).toEqual({ size: 120 })
     expect(renderSlot.mock.calls[0]?.[2]?.fallback).toBeTruthy()
   })
 
