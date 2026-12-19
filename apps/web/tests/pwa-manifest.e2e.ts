@@ -129,8 +129,8 @@ it('decodes every generated and shipped icon with full artwork and its intended 
 
 it('ships the Singularity logo as favicons selected by document media queries', async () => {
   const index = await readFile(join(DIST_ROOT, 'index.html'), 'utf8')
-  expect(index).toContain('<link rel="icon" type="image/png" href="./favicon-dark.png" media="(prefers-color-scheme: dark)" />')
-  expect(index).toContain('<link rel="icon" type="image/png" href="./favicon.png" media="(prefers-color-scheme: light)" />')
+  expect(index).toContain('<link rel="icon" type="image/png" href="./favicon-dark.png?v=2" media="(prefers-color-scheme: dark)" />')
+  expect(index).toContain('<link rel="icon" type="image/png" href="./favicon.png?v=2" media="(prefers-color-scheme: light)" />')
   expect((await stat(join(DIST_ROOT, 'favicon.png'))).size).toBeGreaterThan(0)
   expect((await stat(join(DIST_ROOT, 'favicon-dark.png'))).size).toBeGreaterThan(0)
 })
