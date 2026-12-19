@@ -151,18 +151,18 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
                 aria-hidden="true"
                 class="light"
                 draggable="false"
-                height="22"
+                height="32"
                 src="/assets/singularity-logo-light.png"
-                width="22"
+                width="32"
               />
               <img
                 alt=""
                 aria-hidden="true"
                 class="dark"
                 draggable="false"
-                height="22"
+                height="32"
                 src="/assets/singularity-logo.png"
-                width="22"
+                width="32"
               />
             </div>
           </span>
@@ -317,18 +317,18 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
               aria-hidden="true"
               class="light"
               draggable="false"
-              height="24"
+              height="28"
               src="/assets/singularity-logo-light.png"
-              width="24"
+              width="28"
             />
             <img
               alt=""
               aria-hidden="true"
               class="dark"
               draggable="false"
-              height="24"
+              height="28"
               src="/assets/singularity-logo.png"
-              width="24"
+              width="28"
             />
           </div>
         </span>
@@ -463,18 +463,18 @@ exports[`sidebar shell snapshots > renders the expanded column (brand name, pane
                 aria-hidden="true"
                 class="light"
                 draggable="false"
-                height="22"
+                height="32"
                 src="/assets/singularity-logo-light.png"
-                width="22"
+                width="32"
               />
               <img
                 alt=""
                 aria-hidden="true"
                 class="dark"
                 draggable="false"
-                height="22"
+                height="32"
                 src="/assets/singularity-logo.png"
-                width="22"
+                width="32"
               />
             </div>
           </span>
@@ -631,18 +631,18 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
                 aria-hidden="true"
                 class="light"
                 draggable="false"
-                height="22"
+                height="32"
                 src="/assets/singularity-logo-light.png"
-                width="22"
+                width="32"
               />
               <img
                 alt=""
                 aria-hidden="true"
                 class="dark"
                 draggable="false"
-                height="22"
+                height="32"
                 src="/assets/singularity-logo.png"
-                width="22"
+                width="32"
               />
             </div>
           </span>
