@@ -1,0 +1,33 @@
+# Runs the Web image on one Docker host behind an existing reverse proxy.
+#
+#   cp docker/web.env.example docker/web.env    # then fill it in
+#   docker compose --env-file docker/web.env -f docker/compose.web.yml up -d
+#
+# web.env supplies both the ${...} values below and the container's environment, so
+# provider keys and the Keycloak client secret go there and nowhere else.
+name: singularity
+
+services:
+  web:
+    image: ${DSH_WEB_IMAGE:-dsh-web:local}
+    build:
+      context: ..
+      args:
+        DSH_CLIENT_COMMIT_HASH: ${DSH_CLIENT_COMMIT_HASH:-}
+    restart: unless-stopped
+    # The image default is an unprivileged UID. Set DSH_WEB_USER to the owner of the
+    # mounted project folders so the agent can write to them.
+    user: ${DSH_WEB_USER:-1001:0}
+    env_file:
+      - path: web.env
+        required: true
+    ports:
+      # host address:port the reverse proxy forwards to
+      - ${DSH_WEB_PUBLISH:?set DSH_WEB_PUBLISH in web.env}:8080
+    volumes:
+      - dsh-data:/var/lib/dsh
+      # Project folders keep their host path, so paths in sessions match the host's.
+      - ${DSH_WEB_PROJECTS:?set DSH_WEB_PROJECTS in web.env}:${DSH_WEB_PROJECTS}
+
+volumes:
+  dsh-data:

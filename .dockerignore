@@ -16,6 +16,7 @@ worktrees
 .env.*
 **/.env
 **/.env.*
+docker/web.env
 *.p12
 .claude
 .vscode

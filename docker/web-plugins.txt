@@ -1,0 +1,11 @@
+# Profile plugins baked into the Web image, one pnpm package spec per line.
+# Pin exact versions: the image is the only source of these packages where the
+# container has no registry access. An empty list builds an image without them.
+@changfenhuang/dsh-genui@0.18.2
+@tt-a1i/archify-dsh@1.2.0
+dsh-better-sidebar@0.35.1
+dsh-brand-studio@0.0.5
+dsh-browser-cdp@1.33.3
+dsh-codex-effort-slider@2.0.6
+dsh-context@0.97.0
+dshmarket@1.88.6
