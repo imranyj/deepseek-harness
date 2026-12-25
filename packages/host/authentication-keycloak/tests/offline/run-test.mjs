@@ -269,6 +269,8 @@ await check('index injection contributes greeting rows for a session Peer', asyn
   assert.equal(table[2].placement, 'body')
   assert.ok(!table[2].text.includes('</script'), 'script row must not close its element early')
   assert.ok(table[1].text.includes('#dsh-keycloak-greeting'))
+  assert.ok(!table[1].text.includes('#dsh-keycloak-greeting{position:fixed'), 'the chip must not float over the page')
+  assert.ok(table[2].text.includes("document.querySelector('[data-sidebar-foot]')"), 'the chip must mount in the sidebar foot')
 })
 
 await check('index injection stays silent for a foreign Peer', async () => {

@@ -396,8 +396,9 @@ export function SidebarRoot({
         <span className={css.scrollFade} aria-hidden="true" />
       </div>
 
-      {/* Footer actions stack above Settings in both sidebar widths. */}
-      <div className={css.footArea}>
+      {/* Footer actions stack above Settings in both sidebar widths. The attribute
+          marks the foot for content a Host injects into the page. */}
+      <div className={css.footArea} data-sidebar-foot={wide ? 'wide' : 'rail'}>
         <div className={css.footerActions}>
           {renderSlot('sidebar.footer.action', { wide })}
         </div>

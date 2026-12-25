@@ -72,24 +72,29 @@ const BASE64URL_PATTERN = /^[A-Za-z0-9_-]*$/u
 const GREETING_GLOBAL_NAME = '__DSH_KEYCLOAK_USER__'
 
 /**
- * Greeting chip stylesheet, rendered as a head `style` row. The container
- * itself ignores pointer events so the chip never blocks GUI clicks outside
- * its own bounds. Pressing the chip opens a one-row menu above it holding
- * Sign out. The chip sits at the sidebar foot: its left edge is the
- * sidebar row inset (8px + 3px paint inset) and its avatar starts on the row
- * content edge (9px row padding), so it aligns with the panel rows above it.
+ * Greeting chip stylesheet, rendered as a head `style` row. The chip is a
+ * child of the sidebar foot (`data-sidebar-foot`), so it takes its own row
+ * below the workspace list and is hidden whenever the sidebar is. Its left edge
+ * is the sidebar row paint inset (3px) and its avatar starts on the row content
+ * edge (9px row padding), so it aligns with the panel rows above it. In the
+ * collapsed rail the chip shows the avatar alone. Pressing the chip opens a
+ * one-row menu above it holding Sign out; the script positions that menu
+ * against the window so the sidebar never clips it.
  */
 const GREETING_STYLE = `
-#dsh-keycloak-greeting{position:fixed;left:11px;bottom:12px;z-index:2147483000;font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none;color:#1f2937}
+#dsh-keycloak-greeting{flex:none;display:flex;margin:0 3px 2px;min-width:0;font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2937}
+[data-sidebar-foot="rail"] #dsh-keycloak-greeting{margin-inline:0;justify-content:center}
+[data-sidebar-foot="rail"] #dsh-keycloak-greeting .dsh-kc-chip{padding:6px}
+[data-sidebar-foot="rail"] #dsh-keycloak-greeting .dsh-kc-label,[data-sidebar-foot="rail"] #dsh-keycloak-greeting .dsh-kc-chevron{display:none}
 body[data-ds-dark-theme] #dsh-keycloak-greeting{color:#e5e7eb}
-#dsh-keycloak-greeting .dsh-kc-chip{pointer-events:auto;display:flex;align-items:center;gap:8px;margin:0;padding:6px 9px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#dsh-keycloak-greeting .dsh-kc-chip{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;margin:0;padding:6px 9px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;cursor:pointer}
 #dsh-keycloak-greeting .dsh-kc-chip:hover,#dsh-keycloak-greeting .dsh-kc-chip[aria-expanded="true"]{background:rgba(15,23,42,.06)}
 body[data-ds-dark-theme] #dsh-keycloak-greeting .dsh-kc-chip:hover,body[data-ds-dark-theme] #dsh-keycloak-greeting .dsh-kc-chip[aria-expanded="true"]{background:rgba(255,255,255,.08)}
 #dsh-keycloak-greeting .dsh-kc-chip:focus-visible,#dsh-keycloak-greeting .dsh-kc-signout:focus-visible{outline:2px solid #3650DE;outline-offset:-2px}
 #dsh-keycloak-greeting .dsh-kc-avatar{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;background:linear-gradient(135deg,#6DB9FB,#3650DE)}
 #dsh-keycloak-greeting .dsh-kc-chevron{flex:none;width:6px;height:6px;margin-left:2px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:translateY(2px) rotate(-45deg);opacity:.6}
 #dsh-keycloak-greeting .dsh-kc-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-#dsh-keycloak-greeting .dsh-kc-menu{pointer-events:auto;min-width:140px;margin:0 0 4px;padding:4px;border-radius:10px;background:#fff;border:1px solid rgba(15,23,42,.10);box-shadow:0 4px 16px rgba(15,23,42,.14)}
+#dsh-keycloak-greeting .dsh-kc-menu{position:fixed;z-index:2147483000;min-width:140px;margin:0;padding:4px;border-radius:10px;background:#fff;border:1px solid rgba(15,23,42,.10);box-shadow:0 4px 16px rgba(15,23,42,.14)}
 #dsh-keycloak-greeting .dsh-kc-menu[hidden]{display:none}
 body[data-ds-dark-theme] #dsh-keycloak-greeting .dsh-kc-menu{background:#1f2430;border-color:rgba(255,255,255,.10);box-shadow:0 4px 16px rgba(0,0,0,.4)}
 #dsh-keycloak-greeting .dsh-kc-signout{display:block;padding:6px 10px;border-radius:6px;color:inherit;text-decoration:none;white-space:nowrap}
@@ -99,9 +104,11 @@ body[data-ds-dark-theme] #dsh-keycloak-greeting .dsh-kc-signout:hover{background
 
 /**
  * Greeting chip script, rendered as a body row after the global row sets
- * {@link GREETING_GLOBAL_NAME}. Every user-controlled string flows through
- * `textContent`, so realm-controlled claims cannot inject markup, and the
- * text contains no `</script` sequence.
+ * {@link GREETING_GLOBAL_NAME}. It keeps the chip as the last child of the
+ * sidebar foot, re-attaching it when the client re-creates the foot and
+ * detaching it while no foot exists. Every user-controlled string flows
+ * through `textContent`, so realm-controlled claims cannot inject markup, and
+ * the text contains no `</script` sequence.
  */
 const GREETING_SCRIPT = `
 (function () {
@@ -139,6 +146,11 @@ const GREETING_SCRIPT = `
     signOut.textContent = 'Sign out'
     menu.append(signOut)
     var setOpen = function (open) {
+      if (open) {
+        var box = chip.getBoundingClientRect()
+        menu.style.left = box.left + 'px'
+        menu.style.bottom = (window.innerHeight - box.top + 4) + 'px'
+      }
       menu.hidden = !open
       chip.setAttribute('aria-expanded', open ? 'true' : 'false')
     }
@@ -159,7 +171,16 @@ const GREETING_SCRIPT = `
     chevron.setAttribute('aria-hidden', 'true')
     chip.append(avatar, label, chevron)
     host.append(menu, chip)
-    document.body.append(host)
+    var attach = function () {
+      var foot = document.querySelector('[data-sidebar-foot]')
+      if (foot === null) {
+        if (host.parentNode !== null) { setOpen(false); host.remove() }
+      } else if (host.parentNode !== foot || foot.lastElementChild !== host) {
+        foot.append(host)
+      }
+    }
+    attach()
+    new MutationObserver(attach).observe(document.body, { childList: true, subtree: true })
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount)
   else mount()
