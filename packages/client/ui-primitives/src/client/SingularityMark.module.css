@@ -1,5 +1,4 @@
-/* The light theme draws the mark in the brand ink; the dark theme keeps the
-   logo artwork's own ink. */
+/* One image per theme; only the active theme's image is displayed. */
 .dark {
   display: none;
 }

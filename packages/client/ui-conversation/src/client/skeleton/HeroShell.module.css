@@ -23,7 +23,7 @@
   overflow: visible;
 }
 
-/* Hero: mark above the title with the brand-line pill below it,
+/* Hero: an optional occupant mark above the title with the brand line below it,
    all centered; the workspace row and input card follow in .body. */
 .headline {
   display: flex;
@@ -42,10 +42,11 @@
   flex: none;
   line-height: 0;
   isolation: isolate;
-  /* The mark's artwork fills its square's width but only the middle 46% of
-     its height; the negative margin removes most of the empty bands so the
-     gaps above and below are measured from the visible artwork. */
-  margin-block: -28px;
+}
+
+/* Without occupant artwork the mark takes no room and no gap. */
+.mark:not(:has(img, svg, canvas)) {
+  display: none;
 }
 
 .titleGroup {

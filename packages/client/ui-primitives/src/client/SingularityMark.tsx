@@ -5,14 +5,13 @@ import css from './SingularityMark.module.css'
 
 /**
  * Logos served from the web app's public `assets/` folder; desktop serves the
- * same paths. The light variant recolors the artwork's blue to the brand ink.
+ * same paths. Both theme variants carry the same artwork, which fills its square.
  */
 const LOGO_LIGHT_SRC = '/assets/singularity-logo-light.png'
 const LOGO_DARK_SRC = '/assets/singularity-logo.png'
 
 /**
- * Render the Singularity brand logo as a raster image. The light theme uses the
- * recolored brand-ink variant; the dark theme keeps the artwork's own colors.
+ * Render the Singularity brand logo as a raster image, one file per theme.
  * @param props.size - square width and height in px (default 24).
  * @param props.className - extra class for layout placement.
  * @returns the theme-selected logo image (aria-hidden; pair with the brand name for accessibility).

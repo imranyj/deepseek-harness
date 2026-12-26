@@ -4,7 +4,7 @@
 import { useId } from 'react'
 import type { ReactNode, Ref } from 'react'
 import {
-  IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular, SingularityMark,
+  IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular,
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { workspaceTitleOf } from '@deepseek-ai/dsh-util-workspace-path'
 import type { ConversationContentProps } from '../contract/slots.ts'
@@ -124,11 +124,9 @@ export function HeroShell({ t, renderSlot, headline, standalone = false, childre
     <div className={css.root}>
       <div className={css.stack}>
         <div className={css.headline}>
-          {/* Brand mark rides the official slot; the Singularity atom is the fallback. */}
+          {/* Only a slot occupant draws a brand mark; the hero has no mark of its own. */}
           <span className={css.mark}>
-            {renderSlot('conversation.hero.brand.mark', { size: 120 }, {
-              fallback: <SingularityMark size={120} />,
-            })}
+            {renderSlot('conversation.hero.brand.mark', { size: 88 })}
           </span>
           <span className={css.titleGroup}>
             {title}
