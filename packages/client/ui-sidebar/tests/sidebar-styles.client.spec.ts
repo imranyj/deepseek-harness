@@ -160,7 +160,7 @@ describe('SidebarRoot.module.css', () => {
     expect(declarations('.brandName')?.get('height')).toBe('32px')
     expect(declarations('.brandName')?.get('line-height')).toBe('32px')
     expect(declarations('.brandName')?.get('font-size')).toBe('22px')
-    expect(declarations('.fallbackBrandName')?.get('font-size')).toBe('26.4px')
+    expect(declarations('.fallbackBrandName')?.get('font-size')).toBe('20px')
     expect(declarations('.fallbackBrandName')?.get('white-space')).toBe('nowrap')
   })
 

@@ -12,7 +12,8 @@
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
-  color: var(--dsw-alias-label-primary);
+  /* The sidebar supplies the menu inks; outside it the theme label inks apply. */
+  color: var(--dsh-sidebar-menu-ink, var(--dsw-alias-label-primary));
 }
 
 @media (hover: hover) {
@@ -23,7 +24,7 @@
 
 .sessionRow.selected {
   background-color: var(--dsw-alias-state-business-tertiary);
-  color: var(--dsw-alias-state-business-primary);
+  color: var(--dsh-sidebar-menu-ink-active, var(--dsw-alias-state-business-primary));
 }
 
 .sessionRow.selected .slot {
@@ -199,7 +200,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 20px;
 }

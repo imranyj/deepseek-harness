@@ -11,6 +11,16 @@
   --dsh-sidebar-row-padding: 12px;
   --dsh-sidebar-label-gap: 12px;
   --dsh-sidebar-paint-inset: 3px;
+  /* Menu row inks: a slate label and a navy label for the active row. The
+     workspace list inherits them, along with the section label ink. */
+  --dsh-sidebar-menu-ink: #4a5567;
+  --dsh-sidebar-menu-ink-active: #29447e;
+  --dsh-sidebar-section-ink: #515e72;
+  /* Icon tile: a tinted square behind each menu glyph, filled on the active row. */
+  --dsh-sidebar-tile-fill: #e9eef5;
+  --dsh-sidebar-tile-ink: #5c769f;
+  --dsh-sidebar-tile-fill-active: #3d65ba;
+  --dsh-sidebar-tile-ink-active: #fff;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -23,6 +33,15 @@
      scrollbar uses the l2 pair. .quietBars hides it without changing layout. */
   --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
   --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+}
+
+/* The dark theme lightens the menu inks to keep them legible on the dark fill. */
+:global(body[data-ds-dark-theme]) .root {
+  --dsh-sidebar-menu-ink: #c3cad6;
+  --dsh-sidebar-menu-ink-active: #a9c1f5;
+  --dsh-sidebar-section-ink: #9aa5b5;
+  --dsh-sidebar-tile-fill: rgba(255, 255, 255, 0.08);
+  --dsh-sidebar-tile-ink: #a9b8d1;
 }
 
 /* macOS desktop: the AppFrame column owns the translucent sidebar tint; an
@@ -319,11 +338,11 @@
 }
 
 .fallbackBrandName {
-  /* 22px * 1.2; the brand ink matches the Singularity logo's blue. */
-  font-size: 26.4px;
-  color: var(--dsw-alias-brand-ink);
+  /* The wordmark is set in the primary label ink beside the blue mark. */
+  font-size: 20px;
+  color: var(--dsw-alias-label-primary);
   font-weight: 700;
-  letter-spacing: 0px;
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
@@ -510,7 +529,7 @@
 }
 
 .panelEntryActive .panelRow {
-  color: var(--dsw-alias-state-business-primary);
+  color: var(--dsh-sidebar-menu-ink-active);
 }
 
 .panelUnpin {
@@ -587,7 +606,7 @@
 }
 
 /* Panel entries use a 3px paint inset, the New Session bar's 12px radius,
-   the session rows' hover/selected fill, and the primary ink. */
+   the session rows' hover/selected fill, and the menu ink. */
 .panelRow {
   display: flex;
   align-items: center;
@@ -601,9 +620,9 @@
   border-radius: var(--dsw-radius-md);
   background: transparent;
   background-clip: padding-box;
-  color: var(--dsw-alias-label-primary);
+  color: var(--dsh-sidebar-menu-ink);
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 20px;
   text-align: left;
@@ -647,6 +666,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Expanded rows seat the glyph in a 26px tile; the shorter block padding keeps
+   the row at its 36px height. The rail keeps bare glyphs. */
+.root:not(.collapsed) .panelRow {
+  padding-block: 5px;
+}
+
+.root:not(.collapsed) .panelGlyph {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background-color: var(--dsh-sidebar-tile-fill);
+  color: var(--dsh-sidebar-tile-ink);
+}
+
+.root:not(.collapsed) .panelEntryActive .panelGlyph {
+  background-color: var(--dsh-sidebar-tile-fill-active);
+  color: var(--dsh-sidebar-tile-ink-active);
 }
 
 .panelTitle {
